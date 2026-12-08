@@ -1,5 +1,5 @@
-// Package v1beta1 contains the core resources of the template upjet provider.
+// Package v1beta1 contains the core resources of the anthropic upjet provider.
 // +kubebuilder:object:generate=true
-// +groupName=template.m.crossplane.io
+// +groupName=anthropic.m.crossplane.io
 // +versionName=v1beta1
 package v1beta1
