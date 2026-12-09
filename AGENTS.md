@@ -32,6 +32,8 @@ Files with the `zz_` prefix, `package/crds/`, and `examples-generated/` are gene
 - If the API assigns the ID, use `fromProvider("<id_param>")`, not `config.IdentifierFromProvider`. Before the resource exists, the Anthropic SDK answers a read with "missing required <id_param> parameter", and `fromProvider` treats that as not found.
 - The Terraform provider defaults `deletion_protection` to `true`. If the field is unset in both `forProvider` and `initProvider`, `DeletionProtectionOff` in `config/deletion_protection.go` sends `false`, so deletes work.
 - The credentials secret holds JSON with `api_key`, `organization_id`, and optional `workspace_id`. `internal/clients/anthropic.go` passes only these keys and refuses a secret without `api_key` or `organization_id`.
+- Claude Managed Agents resources need a key scoped to one workspace. Organization resources need an organization-level key with the Admin role. Thus one ProviderConfig cannot serve both, so each needs its own ProviderConfig.
+- `workspace_id` is a guard, not the `anthropic-workspace-id` header. It requires a key for that workspace and refuses an organization-level key.
 - `organization_id` is the organization UUID, or `unchecked` to skip the organization check. The check costs one or two API requests on each reconcile.
 
 ## Local testing

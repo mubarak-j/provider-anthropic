@@ -27,9 +27,9 @@ const (
 
 // credentialKeys are the keys of the credentials secret that the provider
 // passes to the Terraform provider configuration. organization_id is the
-// organization UUID, or "unchecked" to skip the organization check. An
-// organization-scoped API key also needs workspace_id for calls outside the
-// Admin API.
+// organization UUID, or "unchecked" to skip the organization check.
+// workspace_id is a guard, not a header: it requires a key scoped to that
+// workspace and refuses an organization-level key.
 var credentialKeys = []string{"api_key", "organization_id", "workspace_id"}
 
 // requiredCredentialKeys must be set. Without api_key, the Terraform provider
