@@ -11,9 +11,20 @@ import (
 	"github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/agents/v1alpha1"
 )
 
+const (
+	limited      = "limited"
+	unrestricted = "unrestricted"
+	custom       = "custom"
+)
+
+// withNetworking returns parameters with n at config.cloud.networking.
+func withNetworking(n map[string]any) map[string]any {
+	return map[string]any{"config": map[string]any{"cloud": map[string]any{"networking": n}}}
+}
+
 func TestCheckOneOf(t *testing.T) {
-	networking := []oneOf{{parent: "config.cloud.networking", fields: []string{"limited", "unrestricted"}}}
-	tools := []oneOf{{parent: "tools", fields: []string{"agent_toolset_20260401", "custom", "mcp_toolset"}}}
+	networking := []oneOf{{parent: "config.cloud.networking", fields: []string{limited, unrestricted}}}
+	tools := []oneOf{{parent: "tools", fields: []string{"agent_toolset_20260401", custom, "mcp_toolset"}}}
 	empty := map[string]any{}
 	cases := map[string]struct {
 		groups  []oneOf
@@ -22,25 +33,25 @@ func TestCheckOneOf(t *testing.T) {
 	}{
 		"Both": {
 			groups:  networking,
-			params:  map[string]any{"config": map[string]any{"cloud": map[string]any{"networking": map[string]any{"limited": map[string]any{"allowed_hosts": []any{"a"}}, "unrestricted": empty}}}},
-			wantErr: []string{"config.cloud.networking", "limited", "unrestricted"},
+			params:  withNetworking(map[string]any{limited: map[string]any{"allowed_hosts": []any{"a"}}, unrestricted: empty}),
+			wantErr: []string{"config.cloud.networking", limited, unrestricted},
 		},
 		"EmptyObjectCounts": {
 			groups:  networking,
-			params:  map[string]any{"config": map[string]any{"cloud": map[string]any{"networking": map[string]any{"limited": empty, "unrestricted": empty}}}},
-			wantErr: []string{"limited", "unrestricted"},
+			params:  withNetworking(map[string]any{limited: empty, unrestricted: empty}),
+			wantErr: []string{limited, unrestricted},
 		},
-		"One":     {groups: networking, params: map[string]any{"config": map[string]any{"cloud": map[string]any{"networking": map[string]any{"unrestricted": empty}}}}},
+		"One":     {groups: networking, params: withNetworking(map[string]any{unrestricted: empty})},
 		"None":    {groups: networking, params: map[string]any{"name": "x"}},
-		"NilSkip": {groups: networking, params: map[string]any{"config": map[string]any{"cloud": map[string]any{"networking": map[string]any{"limited": nil, "unrestricted": empty}}}}},
+		"NilSkip": {groups: networking, params: withNetworking(map[string]any{limited: nil, unrestricted: empty})},
 		"ListItemBoth": {
 			groups:  tools,
-			params:  map[string]any{"tools": []any{map[string]any{"custom": empty}, map[string]any{"custom": empty, "mcp_toolset": empty}}},
-			wantErr: []string{"tools", "custom", "mcpToolset"},
+			params:  map[string]any{"tools": []any{map[string]any{custom: empty}, map[string]any{custom: empty, "mcp_toolset": empty}}},
+			wantErr: []string{"tools", custom, "mcpToolset"},
 		},
 		"ListItemsOneEach": {
 			groups: tools,
-			params: map[string]any{"tools": []any{map[string]any{"custom": empty}, map[string]any{"mcp_toolset": empty}}},
+			params: map[string]any{"tools": []any{map[string]any{custom: empty}, map[string]any{"mcp_toolset": empty}}},
 		},
 	}
 	for name, tc := range cases {
