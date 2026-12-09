@@ -1,14 +1,39 @@
 package config
 
 import (
+	"strings"
+
 	"github.com/crossplane/upjet/v2/pkg/config"
+	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 )
 
 // ExternalNameConfigs contains all external name configurations for this
 // provider.
 var ExternalNameConfigs = map[string]config.ExternalName{
 	// The API assigns the ID. Import: <vault_id>
-	"anthropic_beta_vault": config.IdentifierFromProvider,
+	"anthropic_beta_vault": fromProvider("vault_id"),
+}
+
+// fromProvider is config.IdentifierFromProvider for a resource whose API
+// assigns the ID. Before the resource exists, Upjet reads it with an empty ID,
+// and the Anthropic SDK refuses with "missing required <idParam> parameter"
+// instead of reporting not found. fromProvider treats that error as not found.
+func fromProvider(idParam string) config.ExternalName {
+	e := config.IdentifierFromProvider
+	e.IsNotFoundDiagnosticFn = missingID(idParam)
+	return e
+}
+
+func missingID(idParam string) func([]*tfprotov6.Diagnostic) bool {
+	want := "missing required " + idParam + " parameter"
+	return func(diags []*tfprotov6.Diagnostic) bool {
+		for _, d := range diags {
+			if d.Severity == tfprotov6.DiagnosticSeverityError && strings.Contains(d.Summary+" "+d.Detail, want) {
+				return true
+			}
+		}
+		return false
+	}
 }
 
 // ExternalNameConfigurations applies all external name configs listed in the
