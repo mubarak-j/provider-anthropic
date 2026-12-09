@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`provider-anthropic` is a Crossplane provider for the Claude Platform. Upjet generates it from Anthropic's Terraform provider `anthropics/anthropic`. These rules record decisions that the code and configuration do not show.
+`provider-upjet-anthropic` is a Crossplane provider for the Claude Platform. Upjet generates it from Anthropic's Terraform provider `anthropics/anthropic`. These rules record decisions that the code and configuration do not show.
 
 ## Crossplane v2 only
 

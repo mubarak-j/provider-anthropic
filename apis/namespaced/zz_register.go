@@ -10,9 +10,9 @@ package namespaced
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	v1alpha1 "github.com/mubarak-j/provider-anthropic/apis/namespaced/agents/v1alpha1"
-	v1alpha1namespaced "github.com/mubarak-j/provider-anthropic/apis/namespaced/v1alpha1"
-	v1beta1 "github.com/mubarak-j/provider-anthropic/apis/namespaced/v1beta1"
+	v1alpha1 "github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/agents/v1alpha1"
+	v1alpha1namespaced "github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/v1alpha1"
+	v1beta1 "github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/v1beta1"
 )
 
 func init() {

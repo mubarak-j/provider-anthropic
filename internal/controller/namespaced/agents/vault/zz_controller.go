@@ -21,8 +21,8 @@ import (
 	"github.com/pkg/errors"
 	ctrl "sigs.k8s.io/controller-runtime"
 
-	v1alpha1 "github.com/mubarak-j/provider-anthropic/apis/namespaced/agents/v1alpha1"
-	features "github.com/mubarak-j/provider-anthropic/internal/features"
+	v1alpha1 "github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/agents/v1alpha1"
+	features "github.com/mubarak-j/provider-upjet-anthropic/internal/features"
 )
 
 // SetupWebhookWithManager registers the conversion webhook for Vault.

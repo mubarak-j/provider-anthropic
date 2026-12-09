@@ -1,6 +1,6 @@
 # Provider Anthropic
 
-`provider-anthropic` is a [Crossplane](https://crossplane.io/) v2 provider for the Claude Platform. [Upjet](https://github.com/crossplane/upjet) generates it from the Anthropic Terraform provider [`anthropics/anthropic`](https://github.com/anthropics/terraform-provider-anthropic).
+`provider-upjet-anthropic` is a [Crossplane](https://crossplane.io/) v2 provider for the Claude Platform. [Upjet](https://github.com/crossplane/upjet) generates it from the Anthropic Terraform provider [`anthropics/anthropic`](https://github.com/anthropics/terraform-provider-anthropic).
 
 This provider is in early development. Every kind is `v1alpha1`, and the API can change.
 
@@ -99,4 +99,4 @@ make build
 
 ## Report a bug
 
-To report a bug or ask for a feature, open an [issue](https://github.com/mubarak-j/provider-anthropic/issues).
+To report a bug or ask for a feature, open an [issue](https://github.com/mubarak-j/provider-upjet-anthropic/issues).

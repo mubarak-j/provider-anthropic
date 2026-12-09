@@ -1,7 +1,7 @@
 # ====================================================================================
 # Setup Project
 
-PROJECT_NAME ?= provider-anthropic
+PROJECT_NAME ?= provider-upjet-anthropic
 PROJECT_REPO ?= github.com/mubarak-j/$(PROJECT_NAME)
 
 export TERRAFORM_VERSION ?= 1.5.7
@@ -95,7 +95,7 @@ fallthrough: submodules
 
 # NOTE(hasheddan): we force image building to happen prior to xpkg build so that
 # we ensure image is present in daemon.
-xpkg.build.provider-anthropic: do.build.images
+xpkg.build.provider-upjet-anthropic: do.build.images
 
 # NOTE(hasheddan): we ensure up is installed prior to running platform-specific
 # build steps in parallel to avoid encountering an installation race condition.

@@ -1,6 +1,6 @@
 apiVersion: pkg.crossplane.io/v1
 kind: Provider
 metadata:
-  name: provider-anthropic
+  name: provider-upjet-anthropic
 spec:
-  package: xpkg.crossplane.io/mubarak-j/provider-anthropic:v0.1.0
+  package: ghcr.io/mubarak-j/provider-upjet-anthropic:v0.1.0
