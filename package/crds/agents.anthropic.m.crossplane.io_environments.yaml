@@ -60,142 +60,116 @@ spec:
               forProvider:
                 properties:
                   betas:
-                    description: |-
-                      beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                    description: Values to send in the anthropic-beta header, in addition
+                      to managed-agents-2026-04-01 (always sent) and the provider's
+                      betas. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
                   config:
-                    description: (Attributes) Environment configuration (see below
-                      for nested schema)
+                    description: Environment configuration
                     properties:
                       cloud:
-                        description: (Attributes) Environment type (see below for
-                          nested schema)
+                        description: Environment type
                         properties:
                           networking:
-                            description: (Attributes) Network configuration policy.
-                              Omit on update to preserve the existing value. (see
-                              below for nested schema)
+                            description: Network configuration policy. Omit on update
+                              to preserve the existing value.
                             properties:
                               limited:
-                                description: (Attributes) Network policy type (see
-                                  below for nested schema)
+                                description: Network policy type
                                 properties:
                                   allowMcpServers:
-                                    description: |-
-                                      (Boolean) Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
-                                      Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
+                                    description: Permits outbound access to MCP server
+                                      endpoints configured on the agent, beyond those
+                                      listed in the allowed_hosts array. Defaults
+                                      to false.
                                     type: boolean
                                   allowPackageManagers:
-                                    description: |-
-                                      (Boolean) Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
-                                      Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+                                    description: Permits outbound access to public
+                                      package registries (PyPI, npm, etc.) beyond
+                                      those listed in the allowed_hosts array. Defaults
+                                      to false on creation. Must be true when packages
+                                      are specified.
                                     type: boolean
                                   allowedHosts:
-                                    description: |-
-                                      (List of String) Specifies domains the container can reach.
-                                      Specifies domains the container can reach.
+                                    description: Specifies domains the container can
+                                      reach.
                                     items:
                                       type: string
                                     type: array
                                 type: object
                               unrestricted:
-                                description: (Attributes) Network policy type (see
-                                  below for nested schema)
+                                description: Network policy type
                                 type: object
                             type: object
                           packages:
-                            description: (Attributes) Package manager configuration.
-                              Under limited networking, requires networking.allow_package_managers
+                            description: Package manager configuration. Under limited
+                              networking, requires networking.allow_package_managers
                               to be true. Omit on update to preserve the existing
-                              value. (see below for nested schema)
+                              value.
                             properties:
                               apt:
-                                description: |-
-                                  (List of String) Ubuntu/Debian packages to install
-                                  Ubuntu/Debian packages to install
+                                description: Ubuntu/Debian packages to install
                                 items:
                                   type: string
                                 type: array
                               cargo:
-                                description: |-
-                                  (List of String) Rust packages to install
-                                  Rust packages to install
+                                description: Rust packages to install
                                 items:
                                   type: string
                                 type: array
                               gem:
-                                description: |-
-                                  (List of String) Ruby packages to install
-                                  Ruby packages to install
+                                description: Ruby packages to install
                                 items:
                                   type: string
                                 type: array
                               go:
-                                description: |-
-                                  (List of String) Go packages to install
-                                  Go packages to install
+                                description: Go packages to install
                                 items:
                                   type: string
                                 type: array
                               npm:
-                                description: |-
-                                  (List of String) Node.js packages to install
-                                  Node.js packages to install
+                                description: Node.js packages to install
                                 items:
                                   type: string
                                 type: array
                               pip:
-                                description: |-
-                                  (List of String) Python packages to install
-                                  Python packages to install
+                                description: Python packages to install
                                 items:
                                   type: string
                                 type: array
                               type:
                                 description: |-
-                                  (String) Package configuration type
-                                  Available values: "packages".
                                   Package configuration type
                                   Available values: "packages".
                                 type: string
                             type: object
                         type: object
                       selfHosted:
-                        description: (Attributes) Environment type (see below for
-                          nested schema)
+                        description: Environment type
                         type: object
                     type: object
                   deletionProtection:
-                    description: Defaults to true. To destroy or replace it, set this
-                      to false and apply that change first. Defaults to `true`. To
-                      destroy or replace it, set this to `false` and apply that change
-                      first.
+                    description: If true, the provider refuses to delete the object.
+                      Defaults to false. Before you delete a protected resource, set
+                      this to false and wait for Synced to be true. To keep the object
+                      on delete, leave Delete out of managementPolicies.
                     type: boolean
                   description:
-                    description: |-
-                      (String) Optional description of the environment
-                      Optional description of the environment
+                    description: Optional description of the environment
                     type: string
                   metadata:
                     additionalProperties:
                       type: string
-                    description: |-
-                      provided metadata key-value pairs
-                      User-provided metadata key-value pairs
+                    description: User-provided metadata key-value pairs
                     type: object
                     x-kubernetes-map-type: granular
                   name:
-                    description: |-
-                      readable name for the environment
-                      Human-readable name for the environment
+                    description: Human-readable name for the environment
                     type: string
                   scope:
                     description: |-
-                      (String) The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
-                      Available values: "organization", "account".
                       The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
                       Available values: "organization", "account".
                     type: string
@@ -214,142 +188,116 @@ spec:
                   autoscaler.
                 properties:
                   betas:
-                    description: |-
-                      beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                    description: Values to send in the anthropic-beta header, in addition
+                      to managed-agents-2026-04-01 (always sent) and the provider's
+                      betas. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
                   config:
-                    description: (Attributes) Environment configuration (see below
-                      for nested schema)
+                    description: Environment configuration
                     properties:
                       cloud:
-                        description: (Attributes) Environment type (see below for
-                          nested schema)
+                        description: Environment type
                         properties:
                           networking:
-                            description: (Attributes) Network configuration policy.
-                              Omit on update to preserve the existing value. (see
-                              below for nested schema)
+                            description: Network configuration policy. Omit on update
+                              to preserve the existing value.
                             properties:
                               limited:
-                                description: (Attributes) Network policy type (see
-                                  below for nested schema)
+                                description: Network policy type
                                 properties:
                                   allowMcpServers:
-                                    description: |-
-                                      (Boolean) Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
-                                      Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
+                                    description: Permits outbound access to MCP server
+                                      endpoints configured on the agent, beyond those
+                                      listed in the allowed_hosts array. Defaults
+                                      to false.
                                     type: boolean
                                   allowPackageManagers:
-                                    description: |-
-                                      (Boolean) Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
-                                      Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+                                    description: Permits outbound access to public
+                                      package registries (PyPI, npm, etc.) beyond
+                                      those listed in the allowed_hosts array. Defaults
+                                      to false on creation. Must be true when packages
+                                      are specified.
                                     type: boolean
                                   allowedHosts:
-                                    description: |-
-                                      (List of String) Specifies domains the container can reach.
-                                      Specifies domains the container can reach.
+                                    description: Specifies domains the container can
+                                      reach.
                                     items:
                                       type: string
                                     type: array
                                 type: object
                               unrestricted:
-                                description: (Attributes) Network policy type (see
-                                  below for nested schema)
+                                description: Network policy type
                                 type: object
                             type: object
                           packages:
-                            description: (Attributes) Package manager configuration.
-                              Under limited networking, requires networking.allow_package_managers
+                            description: Package manager configuration. Under limited
+                              networking, requires networking.allow_package_managers
                               to be true. Omit on update to preserve the existing
-                              value. (see below for nested schema)
+                              value.
                             properties:
                               apt:
-                                description: |-
-                                  (List of String) Ubuntu/Debian packages to install
-                                  Ubuntu/Debian packages to install
+                                description: Ubuntu/Debian packages to install
                                 items:
                                   type: string
                                 type: array
                               cargo:
-                                description: |-
-                                  (List of String) Rust packages to install
-                                  Rust packages to install
+                                description: Rust packages to install
                                 items:
                                   type: string
                                 type: array
                               gem:
-                                description: |-
-                                  (List of String) Ruby packages to install
-                                  Ruby packages to install
+                                description: Ruby packages to install
                                 items:
                                   type: string
                                 type: array
                               go:
-                                description: |-
-                                  (List of String) Go packages to install
-                                  Go packages to install
+                                description: Go packages to install
                                 items:
                                   type: string
                                 type: array
                               npm:
-                                description: |-
-                                  (List of String) Node.js packages to install
-                                  Node.js packages to install
+                                description: Node.js packages to install
                                 items:
                                   type: string
                                 type: array
                               pip:
-                                description: |-
-                                  (List of String) Python packages to install
-                                  Python packages to install
+                                description: Python packages to install
                                 items:
                                   type: string
                                 type: array
                               type:
                                 description: |-
-                                  (String) Package configuration type
-                                  Available values: "packages".
                                   Package configuration type
                                   Available values: "packages".
                                 type: string
                             type: object
                         type: object
                       selfHosted:
-                        description: (Attributes) Environment type (see below for
-                          nested schema)
+                        description: Environment type
                         type: object
                     type: object
                   deletionProtection:
-                    description: Defaults to true. To destroy or replace it, set this
-                      to false and apply that change first. Defaults to `true`. To
-                      destroy or replace it, set this to `false` and apply that change
-                      first.
+                    description: If true, the provider refuses to delete the object.
+                      Defaults to false. Before you delete a protected resource, set
+                      this to false and wait for Synced to be true. To keep the object
+                      on delete, leave Delete out of managementPolicies.
                     type: boolean
                   description:
-                    description: |-
-                      (String) Optional description of the environment
-                      Optional description of the environment
+                    description: Optional description of the environment
                     type: string
                   metadata:
                     additionalProperties:
                       type: string
-                    description: |-
-                      provided metadata key-value pairs
-                      User-provided metadata key-value pairs
+                    description: User-provided metadata key-value pairs
                     type: object
                     x-kubernetes-map-type: granular
                   name:
-                    description: |-
-                      readable name for the environment
-                      Human-readable name for the environment
+                    description: Human-readable name for the environment
                     type: string
                   scope:
                     description: |-
-                      (String) The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
-                      Available values: "organization", "account".
                       The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
                       Available values: "organization", "account".
                     type: string
@@ -423,162 +371,131 @@ spec:
               atProvider:
                 properties:
                   archivedAt:
-                    description: |-
-                      (String) RFC 3339 timestamp when environment was archived, or null if not archived
-                      RFC 3339 timestamp when environment was archived, or null if not archived
+                    description: RFC 3339 timestamp when environment was archived,
+                      or null if not archived
                     type: string
                   betas:
-                    description: |-
-                      beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                    description: Values to send in the anthropic-beta header, in addition
+                      to managed-agents-2026-04-01 (always sent) and the provider's
+                      betas. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
                   config:
-                    description: (Attributes) Environment configuration (see below
-                      for nested schema)
+                    description: Environment configuration
                     properties:
                       cloud:
-                        description: (Attributes) Environment type (see below for
-                          nested schema)
+                        description: Environment type
                         properties:
                           networking:
-                            description: (Attributes) Network configuration policy.
-                              Omit on update to preserve the existing value. (see
-                              below for nested schema)
+                            description: Network configuration policy. Omit on update
+                              to preserve the existing value.
                             properties:
                               limited:
-                                description: (Attributes) Network policy type (see
-                                  below for nested schema)
+                                description: Network policy type
                                 properties:
                                   allowMcpServers:
-                                    description: |-
-                                      (Boolean) Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
-                                      Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
+                                    description: Permits outbound access to MCP server
+                                      endpoints configured on the agent, beyond those
+                                      listed in the allowed_hosts array. Defaults
+                                      to false.
                                     type: boolean
                                   allowPackageManagers:
-                                    description: |-
-                                      (Boolean) Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
-                                      Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+                                    description: Permits outbound access to public
+                                      package registries (PyPI, npm, etc.) beyond
+                                      those listed in the allowed_hosts array. Defaults
+                                      to false on creation. Must be true when packages
+                                      are specified.
                                     type: boolean
                                   allowedHosts:
-                                    description: |-
-                                      (List of String) Specifies domains the container can reach.
-                                      Specifies domains the container can reach.
+                                    description: Specifies domains the container can
+                                      reach.
                                     items:
                                       type: string
                                     type: array
                                 type: object
                               unrestricted:
-                                description: (Attributes) Network policy type (see
-                                  below for nested schema)
+                                description: Network policy type
                                 type: object
                             type: object
                           packages:
-                            description: (Attributes) Package manager configuration.
-                              Under limited networking, requires networking.allow_package_managers
+                            description: Package manager configuration. Under limited
+                              networking, requires networking.allow_package_managers
                               to be true. Omit on update to preserve the existing
-                              value. (see below for nested schema)
+                              value.
                             properties:
                               apt:
-                                description: |-
-                                  (List of String) Ubuntu/Debian packages to install
-                                  Ubuntu/Debian packages to install
+                                description: Ubuntu/Debian packages to install
                                 items:
                                   type: string
                                 type: array
                               cargo:
-                                description: |-
-                                  (List of String) Rust packages to install
-                                  Rust packages to install
+                                description: Rust packages to install
                                 items:
                                   type: string
                                 type: array
                               gem:
-                                description: |-
-                                  (List of String) Ruby packages to install
-                                  Ruby packages to install
+                                description: Ruby packages to install
                                 items:
                                   type: string
                                 type: array
                               go:
-                                description: |-
-                                  (List of String) Go packages to install
-                                  Go packages to install
+                                description: Go packages to install
                                 items:
                                   type: string
                                 type: array
                               npm:
-                                description: |-
-                                  (List of String) Node.js packages to install
-                                  Node.js packages to install
+                                description: Node.js packages to install
                                 items:
                                   type: string
                                 type: array
                               pip:
-                                description: |-
-                                  (List of String) Python packages to install
-                                  Python packages to install
+                                description: Python packages to install
                                 items:
                                   type: string
                                 type: array
                               type:
                                 description: |-
-                                  (String) Package configuration type
-                                  Available values: "packages".
                                   Package configuration type
                                   Available values: "packages".
                                 type: string
                             type: object
                         type: object
                       selfHosted:
-                        description: (Attributes) Environment type (see below for
-                          nested schema)
+                        description: Environment type
                         type: object
                     type: object
                   createdAt:
-                    description: |-
-                      (String) RFC 3339 timestamp when environment was created
-                      RFC 3339 timestamp when environment was created
+                    description: RFC 3339 timestamp when environment was created
                     type: string
                   deletionProtection:
-                    description: Defaults to true. To destroy or replace it, set this
-                      to false and apply that change first. Defaults to `true`. To
-                      destroy or replace it, set this to `false` and apply that change
-                      first.
+                    description: If true, the provider refuses to delete the object.
+                      Defaults to false. Before you delete a protected resource, set
+                      this to false and wait for Synced to be true. To keep the object
+                      on delete, leave Delete out of managementPolicies.
                     type: boolean
                   description:
-                    description: |-
-                      (String) Optional description of the environment
-                      Optional description of the environment
+                    description: Optional description of the environment
                     type: string
                   id:
-                    description: (String) Environment identifier (e.g., 'env_...')
+                    description: Environment identifier (e.g., 'env_...')
                     type: string
                   metadata:
                     additionalProperties:
                       type: string
-                    description: |-
-                      provided metadata key-value pairs
-                      User-provided metadata key-value pairs
+                    description: User-provided metadata key-value pairs
                     type: object
                     x-kubernetes-map-type: granular
                   name:
-                    description: |-
-                      readable name for the environment
-                      Human-readable name for the environment
+                    description: Human-readable name for the environment
                     type: string
                   scope:
                     description: |-
-                      (String) The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
-                      Available values: "organization", "account".
                       The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
                       Available values: "organization", "account".
                     type: string
                   updatedAt:
-                    description: |-
-                      (String) RFC 3339 timestamp when environment was last updated
-                      RFC 3339 timestamp when environment was last updated
+                    description: RFC 3339 timestamp when environment was last updated
                     type: string
                 type: object
               conditions:

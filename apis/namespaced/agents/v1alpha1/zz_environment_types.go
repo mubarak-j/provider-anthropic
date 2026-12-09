@@ -15,89 +15,83 @@ import (
 
 type CloudInitParameters struct {
 
-	// (Attributes) Network configuration policy. Omit on update to preserve the existing value. (see below for nested schema)
+	// Network configuration policy. Omit on update to preserve the existing value.
 	Networking *NetworkingInitParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
-	// (Attributes) Package manager configuration. Under limited networking, requires networking.allow_package_managers to be true. Omit on update to preserve the existing value. (see below for nested schema)
+	// Package manager configuration. Under limited networking, requires networking.allow_package_managers to be true. Omit on update to preserve the existing value.
 	Packages *PackagesInitParameters `json:"packages,omitempty" tf:"packages,omitempty"`
 }
 
 type CloudObservation struct {
 
-	// (Attributes) Network configuration policy. Omit on update to preserve the existing value. (see below for nested schema)
+	// Network configuration policy. Omit on update to preserve the existing value.
 	Networking *NetworkingObservation `json:"networking,omitempty" tf:"networking,omitempty"`
 
-	// (Attributes) Package manager configuration. Under limited networking, requires networking.allow_package_managers to be true. Omit on update to preserve the existing value. (see below for nested schema)
+	// Package manager configuration. Under limited networking, requires networking.allow_package_managers to be true. Omit on update to preserve the existing value.
 	Packages *PackagesObservation `json:"packages,omitempty" tf:"packages,omitempty"`
 }
 
 type CloudParameters struct {
 
-	// (Attributes) Network configuration policy. Omit on update to preserve the existing value. (see below for nested schema)
+	// Network configuration policy. Omit on update to preserve the existing value.
 	// +kubebuilder:validation:Optional
 	Networking *NetworkingParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
-	// (Attributes) Package manager configuration. Under limited networking, requires networking.allow_package_managers to be true. Omit on update to preserve the existing value. (see below for nested schema)
+	// Package manager configuration. Under limited networking, requires networking.allow_package_managers to be true. Omit on update to preserve the existing value.
 	// +kubebuilder:validation:Optional
 	Packages *PackagesParameters `json:"packages,omitempty" tf:"packages,omitempty"`
 }
 
 type ConfigInitParameters struct {
 
-	// (Attributes) Environment type (see below for nested schema)
+	// Environment type
 	Cloud *CloudInitParameters `json:"cloud,omitempty" tf:"cloud,omitempty"`
 
-	// (Attributes) Environment type (see below for nested schema)
+	// Environment type
 	SelfHosted *SelfHostedInitParameters `json:"selfHosted,omitempty" tf:"self_hosted,omitempty"`
 }
 
 type ConfigObservation struct {
 
-	// (Attributes) Environment type (see below for nested schema)
+	// Environment type
 	Cloud *CloudObservation `json:"cloud,omitempty" tf:"cloud,omitempty"`
 
-	// (Attributes) Environment type (see below for nested schema)
+	// Environment type
 	SelfHosted *SelfHostedParameters `json:"selfHosted,omitempty" tf:"self_hosted,omitempty"`
 }
 
 type ConfigParameters struct {
 
-	// (Attributes) Environment type (see below for nested schema)
+	// Environment type
 	// +kubebuilder:validation:Optional
 	Cloud *CloudParameters `json:"cloud,omitempty" tf:"cloud,omitempty"`
 
-	// (Attributes) Environment type (see below for nested schema)
+	// Environment type
 	// +kubebuilder:validation:Optional
 	SelfHosted *SelfHostedParameters `json:"selfHosted,omitempty" tf:"self_hosted,omitempty"`
 }
 
 type EnvironmentInitParameters struct {
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// (Attributes) Environment configuration (see below for nested schema)
+	// Environment configuration
 	Config *ConfigInitParameters `json:"config,omitempty" tf:"config,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// (String) Optional description of the environment
 	// Optional description of the environment
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// provided metadata key-value pairs
 	// User-provided metadata key-value pairs
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// readable name for the environment
 	// Human-readable name for the environment
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
-	// Available values: "organization", "account".
 	// The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
 	// Available values: "organization", "account".
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
@@ -105,84 +99,69 @@ type EnvironmentInitParameters struct {
 
 type EnvironmentObservation struct {
 
-	// (String) RFC 3339 timestamp when environment was archived, or null if not archived
 	// RFC 3339 timestamp when environment was archived, or null if not archived
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// (Attributes) Environment configuration (see below for nested schema)
+	// Environment configuration
 	Config *ConfigObservation `json:"config,omitempty" tf:"config,omitempty"`
 
-	// (String) RFC 3339 timestamp when environment was created
 	// RFC 3339 timestamp when environment was created
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// (String) Optional description of the environment
 	// Optional description of the environment
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Environment identifier (e.g., 'env_...')
+	// Environment identifier (e.g., 'env_...')
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// provided metadata key-value pairs
 	// User-provided metadata key-value pairs
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// readable name for the environment
 	// Human-readable name for the environment
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
-	// Available values: "organization", "account".
 	// The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
 	// Available values: "organization", "account".
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// (String) RFC 3339 timestamp when environment was last updated
 	// RFC 3339 timestamp when environment was last updated
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 }
 
 type EnvironmentParameters struct {
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// (Attributes) Environment configuration (see below for nested schema)
+	// Environment configuration
 	// +kubebuilder:validation:Optional
 	Config *ConfigParameters `json:"config,omitempty" tf:"config,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	// +kubebuilder:validation:Optional
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// (String) Optional description of the environment
 	// Optional description of the environment
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// provided metadata key-value pairs
 	// User-provided metadata key-value pairs
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// readable name for the environment
 	// Human-readable name for the environment
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
-	// Available values: "organization", "account".
 	// The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type.
 	// Available values: "organization", "account".
 	// +kubebuilder:validation:Optional
@@ -191,47 +170,38 @@ type EnvironmentParameters struct {
 
 type LimitedInitParameters struct {
 
-	// (Boolean) Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
-	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
+	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
 	AllowMcpServers *bool `json:"allowMcpServers,omitempty" tf:"allow_mcp_servers,omitempty"`
 
-	// (Boolean) Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
-	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
 	AllowPackageManagers *bool `json:"allowPackageManagers,omitempty" tf:"allow_package_managers,omitempty"`
 
-	// (List of String) Specifies domains the container can reach.
 	// Specifies domains the container can reach.
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type LimitedObservation struct {
 
-	// (Boolean) Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
-	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
+	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
 	AllowMcpServers *bool `json:"allowMcpServers,omitempty" tf:"allow_mcp_servers,omitempty"`
 
-	// (Boolean) Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
-	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
 	AllowPackageManagers *bool `json:"allowPackageManagers,omitempty" tf:"allow_package_managers,omitempty"`
 
-	// (List of String) Specifies domains the container can reach.
 	// Specifies domains the container can reach.
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type LimitedParameters struct {
 
-	// (Boolean) Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
-	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
+	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
 	// +kubebuilder:validation:Optional
 	AllowMcpServers *bool `json:"allowMcpServers,omitempty" tf:"allow_mcp_servers,omitempty"`
 
-	// (Boolean) Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
-	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
 	// +kubebuilder:validation:Optional
 	AllowPackageManagers *bool `json:"allowPackageManagers,omitempty" tf:"allow_package_managers,omitempty"`
 
-	// (List of String) Specifies domains the container can reach.
 	// Specifies domains the container can reach.
 	// +kubebuilder:validation:Optional
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
@@ -239,61 +209,53 @@ type LimitedParameters struct {
 
 type NetworkingInitParameters struct {
 
-	// (Attributes) Network policy type (see below for nested schema)
+	// Network policy type
 	Limited *LimitedInitParameters `json:"limited,omitempty" tf:"limited,omitempty"`
 
-	// (Attributes) Network policy type (see below for nested schema)
+	// Network policy type
 	Unrestricted *UnrestrictedInitParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
 }
 
 type NetworkingObservation struct {
 
-	// (Attributes) Network policy type (see below for nested schema)
+	// Network policy type
 	Limited *LimitedObservation `json:"limited,omitempty" tf:"limited,omitempty"`
 
-	// (Attributes) Network policy type (see below for nested schema)
+	// Network policy type
 	Unrestricted *UnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
 }
 
 type NetworkingParameters struct {
 
-	// (Attributes) Network policy type (see below for nested schema)
+	// Network policy type
 	// +kubebuilder:validation:Optional
 	Limited *LimitedParameters `json:"limited,omitempty" tf:"limited,omitempty"`
 
-	// (Attributes) Network policy type (see below for nested schema)
+	// Network policy type
 	// +kubebuilder:validation:Optional
 	Unrestricted *UnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
 }
 
 type PackagesInitParameters struct {
 
-	// (List of String) Ubuntu/Debian packages to install
 	// Ubuntu/Debian packages to install
 	Apt []*string `json:"apt,omitempty" tf:"apt,omitempty"`
 
-	// (List of String) Rust packages to install
 	// Rust packages to install
 	Cargo []*string `json:"cargo,omitempty" tf:"cargo,omitempty"`
 
-	// (List of String) Ruby packages to install
 	// Ruby packages to install
 	Gem []*string `json:"gem,omitempty" tf:"gem,omitempty"`
 
-	// (List of String) Go packages to install
 	// Go packages to install
 	Go []*string `json:"go,omitempty" tf:"go,omitempty"`
 
-	// (List of String) Node.js packages to install
 	// Node.js packages to install
 	Npm []*string `json:"npm,omitempty" tf:"npm,omitempty"`
 
-	// (List of String) Python packages to install
 	// Python packages to install
 	Pip []*string `json:"pip,omitempty" tf:"pip,omitempty"`
 
-	// (String) Package configuration type
-	// Available values: "packages".
 	// Package configuration type
 	// Available values: "packages".
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -301,32 +263,24 @@ type PackagesInitParameters struct {
 
 type PackagesObservation struct {
 
-	// (List of String) Ubuntu/Debian packages to install
 	// Ubuntu/Debian packages to install
 	Apt []*string `json:"apt,omitempty" tf:"apt,omitempty"`
 
-	// (List of String) Rust packages to install
 	// Rust packages to install
 	Cargo []*string `json:"cargo,omitempty" tf:"cargo,omitempty"`
 
-	// (List of String) Ruby packages to install
 	// Ruby packages to install
 	Gem []*string `json:"gem,omitempty" tf:"gem,omitempty"`
 
-	// (List of String) Go packages to install
 	// Go packages to install
 	Go []*string `json:"go,omitempty" tf:"go,omitempty"`
 
-	// (List of String) Node.js packages to install
 	// Node.js packages to install
 	Npm []*string `json:"npm,omitempty" tf:"npm,omitempty"`
 
-	// (List of String) Python packages to install
 	// Python packages to install
 	Pip []*string `json:"pip,omitempty" tf:"pip,omitempty"`
 
-	// (String) Package configuration type
-	// Available values: "packages".
 	// Package configuration type
 	// Available values: "packages".
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -334,38 +288,30 @@ type PackagesObservation struct {
 
 type PackagesParameters struct {
 
-	// (List of String) Ubuntu/Debian packages to install
 	// Ubuntu/Debian packages to install
 	// +kubebuilder:validation:Optional
 	Apt []*string `json:"apt,omitempty" tf:"apt,omitempty"`
 
-	// (List of String) Rust packages to install
 	// Rust packages to install
 	// +kubebuilder:validation:Optional
 	Cargo []*string `json:"cargo,omitempty" tf:"cargo,omitempty"`
 
-	// (List of String) Ruby packages to install
 	// Ruby packages to install
 	// +kubebuilder:validation:Optional
 	Gem []*string `json:"gem,omitempty" tf:"gem,omitempty"`
 
-	// (List of String) Go packages to install
 	// Go packages to install
 	// +kubebuilder:validation:Optional
 	Go []*string `json:"go,omitempty" tf:"go,omitempty"`
 
-	// (List of String) Node.js packages to install
 	// Node.js packages to install
 	// +kubebuilder:validation:Optional
 	Npm []*string `json:"npm,omitempty" tf:"npm,omitempty"`
 
-	// (List of String) Python packages to install
 	// Python packages to install
 	// +kubebuilder:validation:Optional
 	Pip []*string `json:"pip,omitempty" tf:"pip,omitempty"`
 
-	// (String) Package configuration type
-	// Available values: "packages".
 	// Package configuration type
 	// Available values: "packages".
 	// +kubebuilder:validation:Optional
