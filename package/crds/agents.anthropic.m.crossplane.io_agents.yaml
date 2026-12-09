@@ -110,20 +110,11 @@ spec:
                                 readable name for the agent.
                                 Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
                               type: string
-                            urlSecretRef:
+                            url:
                               description: |-
                                 (Attributes) (see below for nested schema)
                                 Endpoint URL for the MCP server.
-                              properties:
-                                key:
-                                  type: string
-                                name:
-                                  description: Name of the secret.
-                                  type: string
-                              required:
-                              - key
-                              - name
-                              type: object
+                              type: string
                           type: object
                       type: object
                     type: array
@@ -873,20 +864,11 @@ spec:
                                 readable name for the agent.
                                 Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
                               type: string
-                            urlSecretRef:
+                            url:
                               description: |-
                                 (Attributes) (see below for nested schema)
                                 Endpoint URL for the MCP server.
-                              properties:
-                                key:
-                                  type: string
-                                name:
-                                  description: Name of the secret.
-                                  type: string
-                              required:
-                              - key
-                              - name
-                              type: object
+                              type: string
                           type: object
                       type: object
                     type: array
@@ -1707,6 +1689,11 @@ spec:
                               description: |-
                                 readable name for the agent.
                                 Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
+                              type: string
+                            url:
+                              description: |-
+                                (Attributes) (see below for nested schema)
+                                Endpoint URL for the MCP server.
                               type: string
                           type: object
                       type: object

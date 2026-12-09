@@ -1804,7 +1804,7 @@ type URLInitParameters struct {
 
 	// (Attributes) (see below for nested schema)
 	// Endpoint URL for the MCP server.
-	URLSecretRef *v2.LocalSecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
+	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type URLObservation struct {
@@ -1812,6 +1812,10 @@ type URLObservation struct {
 	// readable name for the agent.
 	// Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// Endpoint URL for the MCP server.
+	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type URLParameters struct {
@@ -1824,7 +1828,7 @@ type URLParameters struct {
 	// (Attributes) (see below for nested schema)
 	// Endpoint URL for the MCP server.
 	// +kubebuilder:validation:Optional
-	URLSecretRef *v2.LocalSecretKeySelector `json:"urlSecretRef,omitempty" tf:"-"`
+	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type URLSourcesInitParameters struct {

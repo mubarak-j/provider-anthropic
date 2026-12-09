@@ -254,7 +254,7 @@ type McpOauthInitParameters struct {
 	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
-	McpServerURLSecretRef *v2.LocalSecretKeySelector `json:"mcpServerUrlSecretRef,omitempty" tf:"-"`
+	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
 	// creates) the resource. (see below for nested schema)
 	Refresh *RefreshInitParameters `json:"refresh,omitempty" tf:"refresh,omitempty"`
@@ -270,6 +270,11 @@ type McpOauthObservation struct {
 	//
 	// Must be in the future.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
+
+	// creates) the resource.
+	// URL of the MCP server this credential authenticates against.
+	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
 	// creates) the resource. (see below for nested schema)
 	Refresh *RefreshObservation `json:"refresh,omitempty" tf:"refresh,omitempty"`
@@ -297,7 +302,7 @@ type McpOauthParameters struct {
 	// URL of the MCP server this credential authenticates against.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	// +kubebuilder:validation:Optional
-	McpServerURLSecretRef *v2.LocalSecretKeySelector `json:"mcpServerUrlSecretRef,omitempty" tf:"-"`
+	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
 	// creates) the resource. (see below for nested schema)
 	// +kubebuilder:validation:Optional
@@ -364,13 +369,13 @@ type RefreshInitParameters struct {
 	// OAuth scope for the refresh request.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// (Attributes) (see below for nested schema)
-	TokenEndpointAuth *TokenEndpointAuthInitParameters `json:"tokenEndpointAuth,omitempty" tf:"token_endpoint_auth,omitempty"`
-
 	// creates) the resource.
 	// Token endpoint URL used to refresh the access token.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
-	TokenEndpointSecretRef v2.LocalSecretKeySelector `json:"tokenEndpointSecretRef" tf:"-"`
+	TokenEndpoint *string `json:"tokenEndpoint,omitempty" tf:"token_endpoint,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	TokenEndpointAuth *TokenEndpointAuthInitParameters `json:"tokenEndpointAuth,omitempty" tf:"token_endpoint_auth,omitempty"`
 }
 
 type RefreshObservation struct {
@@ -391,6 +396,11 @@ type RefreshObservation struct {
 	// (String) OAuth scope for the refresh request.
 	// OAuth scope for the refresh request.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
+
+	// creates) the resource.
+	// Token endpoint URL used to refresh the access token.
+	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	TokenEndpoint *string `json:"tokenEndpoint,omitempty" tf:"token_endpoint,omitempty"`
 
 	// (Attributes) (see below for nested schema)
 	TokenEndpointAuth *TokenEndpointAuthObservation `json:"tokenEndpointAuth,omitempty" tf:"token_endpoint_auth,omitempty"`
@@ -424,15 +434,15 @@ type RefreshParameters struct {
 	// +kubebuilder:validation:Optional
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// (Attributes) (see below for nested schema)
-	// +kubebuilder:validation:Optional
-	TokenEndpointAuth *TokenEndpointAuthParameters `json:"tokenEndpointAuth" tf:"token_endpoint_auth,omitempty"`
-
 	// creates) the resource.
 	// Token endpoint URL used to refresh the access token.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	// +kubebuilder:validation:Optional
-	TokenEndpointSecretRef v2.LocalSecretKeySelector `json:"tokenEndpointSecretRef" tf:"-"`
+	TokenEndpoint *string `json:"tokenEndpoint" tf:"token_endpoint,omitempty"`
+
+	// (Attributes) (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	TokenEndpointAuth *TokenEndpointAuthParameters `json:"tokenEndpointAuth" tf:"token_endpoint_auth,omitempty"`
 }
 
 type StaticBearerInitParameters struct {
@@ -440,7 +450,7 @@ type StaticBearerInitParameters struct {
 	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
-	McpServerURLSecretRef *v2.LocalSecretKeySelector `json:"mcpServerUrlSecretRef,omitempty" tf:"-"`
+	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
 	// only) The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// The static bearer token to send to the MCP server, such as an API key or personal access token.
@@ -452,6 +462,11 @@ type StaticBearerInitParameters struct {
 
 type StaticBearerObservation struct {
 
+	// creates) the resource.
+	// URL of the MCP server this credential authenticates against.
+	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
+
 	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
 	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
 }
@@ -462,7 +477,7 @@ type StaticBearerParameters struct {
 	// URL of the MCP server this credential authenticates against.
 	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
 	// +kubebuilder:validation:Optional
-	McpServerURLSecretRef *v2.LocalSecretKeySelector `json:"mcpServerUrlSecretRef,omitempty" tf:"-"`
+	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
 	// only) The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// The static bearer token to send to the MCP server, such as an API key or personal access token.

@@ -21,7 +21,7 @@ func (mg *Agent) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Agent
 func (tr *Agent) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"mcp_servers[*].url.url": "mcpServers[*].url.urlSecretRef"}
+	return nil
 }
 
 // GetObservation of this Agent
