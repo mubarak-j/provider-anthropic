@@ -1,0 +1,17 @@
+apiVersion: agents.anthropic.m.crossplane.io/v1alpha1
+kind: Vault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: agents/v1alpha1/vault
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    displayName: crossplane-example
+    metadata:
+      managed-by: crossplane
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

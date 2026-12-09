@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
+	"github.com/anthropics/terraform-provider-anthropic/xpprovider"
+
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/pkg/errors"
 	"k8s.io/apimachinery/pkg/types"
@@ -11,7 +13,6 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/terraform"
 
-	clusterv1beta1 "github.com/mubarak-j/provider-anthropic/apis/cluster/v1beta1"
 	namespacedv1beta1 "github.com/mubarak-j/provider-anthropic/apis/namespaced/v1beta1"
 )
 
@@ -23,6 +24,42 @@ const (
 	errExtractCredentials   = "cannot extract credentials"
 	errUnmarshalCredentials = "cannot unmarshal anthropic credentials as JSON"
 )
+
+// Keys of the credentials secret.
+const (
+	keyAPIKey         = "api_key"
+	keyOrganizationID = "organization_id"
+	keyWorkspaceID    = "workspace_id"
+)
+
+// credentialKeys are the keys of the credentials secret that the provider
+// passes to the Terraform provider configuration. organization_id is the
+// organization UUID, or "unchecked" to skip the organization check.
+// workspace_id is a guard, not a header: it requires a key scoped to that
+// workspace and refuses an organization-level key.
+var credentialKeys = []string{keyAPIKey, keyOrganizationID, keyWorkspaceID}
+
+// requiredCredentialKeys must be set. Without api_key, the Terraform provider
+// falls back to credentials in the provider pod environment.
+var requiredCredentialKeys = []string{keyAPIKey, keyOrganizationID}
+
+// terraformConfiguration returns the Terraform provider configuration for the
+// given credentials. It passes only the keys that the secret sets, so the
+// Terraform provider can apply its own defaults.
+func terraformConfiguration(creds map[string]string) (map[string]any, error) {
+	for _, k := range requiredCredentialKeys {
+		if creds[k] == "" {
+			return nil, errors.Errorf("credentials must set %q", k)
+		}
+	}
+	cfg := map[string]any{}
+	for _, k := range credentialKeys {
+		if v := creds[k]; v != "" {
+			cfg[k] = v
+		}
+	}
+	return cfg, nil
+}
 
 // TerraformSetupBuilder builds Terraform a terraform.SetupFn function which
 // returns Terraform provider setup configuration
@@ -50,55 +87,25 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 			return ps, errors.Wrap(err, errUnmarshalCredentials)
 		}
 
-		// Set credentials in Terraform provider configuration.
-		ps.Configuration = map[string]any{
-			"api_key": creds["api_key"],
+		if ps.Configuration, err = terraformConfiguration(creds); err != nil {
+			return ps, err
 		}
+		// A new provider for each connection keeps the credentials of
+		// different provider configurations apart. Its Configure call checks
+		// the organization with one or two API requests, unless
+		// organization_id is "unchecked".
+		ps.FrameworkProvider = xpprovider.GetProvider(providerVersion)
 		return ps, nil
 	}
 }
 
-func toSharedPCSpec(pc *clusterv1beta1.ProviderConfig) (*namespacedv1beta1.ProviderConfigSpec, error) {
-	if pc == nil {
-		return nil, nil
-	}
-	data, err := json.Marshal(pc.Spec)
-	if err != nil {
-		return nil, err
-	}
-
-	var mSpec namespacedv1beta1.ProviderConfigSpec
-	err = json.Unmarshal(data, &mSpec)
-	return &mSpec, err
-}
-
 func resolveProviderConfig(ctx context.Context, crClient client.Client, mg resource.Managed) (*namespacedv1beta1.ProviderConfigSpec, error) {
 	switch managed := mg.(type) {
-	case resource.LegacyManaged: //nolint:staticcheck // still handling cluster-scoped behavior
-		return resolveLegacy(ctx, crClient, managed)
 	case resource.ModernManaged:
 		return resolveModern(ctx, crClient, managed)
 	default:
 		return nil, errors.New("resource is not a managed resource")
 	}
-}
-
-func resolveLegacy(ctx context.Context, client client.Client, mg resource.LegacyManaged) (*namespacedv1beta1.ProviderConfigSpec, error) { //nolint:staticcheck // still handling cluster-scoped behavior
-	configRef := mg.GetProviderConfigReference()
-	if configRef == nil {
-		return nil, errors.New(errNoProviderConfig)
-	}
-	pc := &clusterv1beta1.ProviderConfig{}
-	if err := client.Get(ctx, types.NamespacedName{Name: configRef.Name}, pc); err != nil {
-		return nil, errors.Wrap(err, errGetProviderConfig)
-	}
-
-	t := resource.NewLegacyProviderConfigUsageTracker(client, &clusterv1beta1.ProviderConfigUsage{})
-	if err := t.Track(ctx, mg); err != nil {
-		return nil, errors.Wrap(err, errTrackUsage)
-	}
-
-	return toSharedPCSpec(pc)
 }
 
 func resolveModern(ctx context.Context, crClient client.Client, mg resource.ModernManaged) (*namespacedv1beta1.ProviderConfigSpec, error) {
