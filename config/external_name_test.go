@@ -81,6 +81,24 @@ func TestVaultCredentialExternalName(t *testing.T) {
 		})
 	}
 
+	argCases := map[string]struct {
+		params       map[string]any
+		externalName string
+		want         any
+	}{
+		"FromExternalName": {params: map[string]any{}, externalName: "vlt_1/vcrd_2", want: "vlt_1"},
+		"SpecWins":         {params: map[string]any{"vault_id": "vlt_9"}, externalName: "vlt_1/vcrd_2", want: "vlt_9"},
+		"NotYet":           {params: map[string]any{}, externalName: ""},
+	}
+	for name, tc := range argCases {
+		t.Run("SetIdentifierArgumentFn/"+name, func(t *testing.T) {
+			e.SetIdentifierArgumentFn(tc.params, tc.externalName)
+			if got := tc.params["vault_id"]; got != tc.want {
+				t.Fatalf("vault_id = %v, want %v", got, tc.want)
+			}
+		})
+	}
+
 	missing := []*tfprotov6.Diagnostic{{Severity: tfprotov6.DiagnosticSeverityError, Detail: "missing required credential_id parameter"}}
 	if !e.IsNotFoundDiagnosticFn(missing) {
 		t.Fatal("missing credential_id must count as not found")
