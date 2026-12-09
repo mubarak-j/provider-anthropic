@@ -40,6 +40,16 @@ func vaultCredentialExternalName() config.ExternalName {
 		}
 		return id, nil
 	}
+	// An imported credential needs only the external name: fill vault_id from it
+	// when the spec leaves vault_id empty.
+	e.SetIdentifierArgumentFn = func(base map[string]any, externalName string) {
+		if v, _ := base["vault_id"].(string); v != "" {
+			return
+		}
+		if vault, _, ok := strings.Cut(externalName, "/"); ok && vault != "" {
+			base["vault_id"] = vault
+		}
+	}
 	e.GetExternalNameFn = func(tfstate map[string]any) (string, error) {
 		vault, _ := tfstate["vault_id"].(string)
 		id, _ := tfstate["id"].(string)
