@@ -60,9 +60,10 @@ spec:
               forProvider:
                 properties:
                   betas:
-                    description: Values to send in the anthropic-beta header, in addition
-                      to managed-agents-2026-04-01 (always sent) and the provider's
-                      betas. Changing only this list updates the resource in place.
+                    description: Values to send in the `anthropic-beta` header, in
+                      addition to `managed-agents-2026-04-01` (always sent) and the
+                      provider's `betas`. Changing only this list updates the resource
+                      in place.
                     items:
                       type: string
                     type: array
@@ -82,15 +83,15 @@ spec:
                                   allowMcpServers:
                                     description: Permits outbound access to MCP server
                                       endpoints configured on the agent, beyond those
-                                      listed in the allowed_hosts array. Defaults
-                                      to false.
+                                      listed in the `allowed_hosts` array. Defaults
+                                      to `false`.
                                     type: boolean
                                   allowPackageManagers:
                                     description: Permits outbound access to public
                                       package registries (PyPI, npm, etc.) beyond
-                                      those listed in the allowed_hosts array. Defaults
-                                      to false on creation. Must be true when packages
-                                      are specified.
+                                      those listed in the `allowed_hosts` array. Defaults
+                                      to `false` on creation. Must be `true` when
+                                      `packages` are specified.
                                     type: boolean
                                   allowedHosts:
                                     description: Specifies domains the container can
@@ -188,9 +189,10 @@ spec:
                   autoscaler.
                 properties:
                   betas:
-                    description: Values to send in the anthropic-beta header, in addition
-                      to managed-agents-2026-04-01 (always sent) and the provider's
-                      betas. Changing only this list updates the resource in place.
+                    description: Values to send in the `anthropic-beta` header, in
+                      addition to `managed-agents-2026-04-01` (always sent) and the
+                      provider's `betas`. Changing only this list updates the resource
+                      in place.
                     items:
                       type: string
                     type: array
@@ -210,15 +212,15 @@ spec:
                                   allowMcpServers:
                                     description: Permits outbound access to MCP server
                                       endpoints configured on the agent, beyond those
-                                      listed in the allowed_hosts array. Defaults
-                                      to false.
+                                      listed in the `allowed_hosts` array. Defaults
+                                      to `false`.
                                     type: boolean
                                   allowPackageManagers:
                                     description: Permits outbound access to public
                                       package registries (PyPI, npm, etc.) beyond
-                                      those listed in the allowed_hosts array. Defaults
-                                      to false on creation. Must be true when packages
-                                      are specified.
+                                      those listed in the `allowed_hosts` array. Defaults
+                                      to `false` on creation. Must be `true` when
+                                      `packages` are specified.
                                     type: boolean
                                   allowedHosts:
                                     description: Specifies domains the container can
@@ -375,9 +377,10 @@ spec:
                       or null if not archived
                     type: string
                   betas:
-                    description: Values to send in the anthropic-beta header, in addition
-                      to managed-agents-2026-04-01 (always sent) and the provider's
-                      betas. Changing only this list updates the resource in place.
+                    description: Values to send in the `anthropic-beta` header, in
+                      addition to `managed-agents-2026-04-01` (always sent) and the
+                      provider's `betas`. Changing only this list updates the resource
+                      in place.
                     items:
                       type: string
                     type: array
@@ -397,15 +400,15 @@ spec:
                                   allowMcpServers:
                                     description: Permits outbound access to MCP server
                                       endpoints configured on the agent, beyond those
-                                      listed in the allowed_hosts array. Defaults
-                                      to false.
+                                      listed in the `allowed_hosts` array. Defaults
+                                      to `false`.
                                     type: boolean
                                   allowPackageManagers:
                                     description: Permits outbound access to public
                                       package registries (PyPI, npm, etc.) beyond
-                                      those listed in the allowed_hosts array. Defaults
-                                      to false on creation. Must be true when packages
-                                      are specified.
+                                      those listed in the `allowed_hosts` array. Defaults
+                                      to `false` on creation. Must be `true` when
+                                      `packages` are specified.
                                     type: boolean
                                   allowedHosts:
                                     description: Specifies domains the container can
@@ -478,7 +481,6 @@ spec:
                     description: Optional description of the environment
                     type: string
                   id:
-                    description: Environment identifier (e.g., 'env_...')
                     type: string
                   metadata:
                     additionalProperties:

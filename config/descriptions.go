@@ -33,9 +33,9 @@ var typePrefix = regexp.MustCompile(`^\([^)]*\)\s*`)
 
 // CrossplaneDescriptions gives each CRD field one clean description. Upjet joins
 // the argument doc and the schema description, which hold the same text here,
-// and cuts the argument doc up to its first "-". So each argument doc gets a
-// leading "- " and loses its type label, and the schema description is cleared
-// where an argument doc exists. Two Terraform notes are rewritten: Crossplane
+// and cuts the argument doc up to its first "-". So a field with a schema
+// description uses only that, and a kept argument doc gets a leading "- " and
+// loses its type label. Two Terraform notes are rewritten: Crossplane
 // refuses a change to an immutable field instead of replacing the resource,
 // and a *_wo_version field resends the value of a *WoSecretRef field.
 func CrossplaneDescriptions() ujconfig.ResourceOption {
@@ -44,12 +44,15 @@ func CrossplaneDescriptions() ujconfig.ResourceOption {
 		if r.MetaResource != nil {
 			docs = r.MetaResource.ArgumentDocs
 		}
+		// Upjet keys argument docs by leaf name, so a doc can belong to another
+		// field with the same leaf name, such as id or name. Keep a doc only for
+		// leaf names whose fields have no schema description, such as objects.
+		described := map[string]bool{}
+		collectDescribed(r.TerraformResource, described)
 		for k, v := range docs {
-			if strings.HasSuffix(k, writeOnlyVersion) {
-				v = writeOnlyVersionDoc(k)
-			}
-			if k == deletionProtection {
-				v = deletionProtectionDoc
+			if described[k] {
+				delete(docs, k)
+				continue
 			}
 			v = strings.TrimSpace(strings.ReplaceAll(typePrefix.ReplaceAllString(v, ""), nestedSuffix, ""))
 			if v == "" {
@@ -58,7 +61,7 @@ func CrossplaneDescriptions() ujconfig.ResourceOption {
 			}
 			docs[k] = "- " + replaceNotes.Replace(v)
 		}
-		rewriteSchemaDescriptions(r.TerraformResource, docs)
+		rewriteSchemaDescriptions(r.TerraformResource)
 	}
 }
 
@@ -67,18 +70,34 @@ func writeOnlyVersionDoc(field string) string {
 	return fmt.Sprintf("Change this number to send the current value of %s to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.", secretRef)
 }
 
-func rewriteSchemaDescriptions(res *schema.Resource, docs map[string]string) {
+func rewriteSchemaDescriptions(res *schema.Resource) {
 	if res == nil {
 		return
 	}
 	for k, s := range res.Schema {
-		if _, ok := docs[k]; ok {
-			s.Description = ""
-		} else {
-			s.Description = replaceNotes.Replace(s.Description)
+		s.Description = replaceNotes.Replace(s.Description)
+		if strings.HasSuffix(k, writeOnlyVersion) {
+			s.Description = writeOnlyVersionDoc(k)
+		}
+		if k == deletionProtection {
+			s.Description = deletionProtectionDoc
 		}
 		if child, ok := s.Elem.(*schema.Resource); ok {
-			rewriteSchemaDescriptions(child, docs)
+			rewriteSchemaDescriptions(child)
+		}
+	}
+}
+
+func collectDescribed(res *schema.Resource, out map[string]bool) {
+	if res == nil {
+		return
+	}
+	for k, s := range res.Schema {
+		if s.Description != "" {
+			out[k] = true
+		}
+		if child, ok := s.Elem.(*schema.Resource); ok {
+			collectDescribed(child, out)
 		}
 	}
 }

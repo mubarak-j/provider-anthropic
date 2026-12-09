@@ -46,7 +46,7 @@ type AuthParameters struct {
 
 type ClientSecretBasicInitParameters struct {
 
-	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
+	// The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
 	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
@@ -61,7 +61,7 @@ type ClientSecretBasicObservation struct {
 
 type ClientSecretBasicParameters struct {
 
-	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
+	// The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
 	// +kubebuilder:validation:Optional
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
@@ -72,7 +72,7 @@ type ClientSecretBasicParameters struct {
 
 type ClientSecretPostInitParameters struct {
 
-	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
+	// The OAuth client secret, sent to `token_endpoint` in the POST body.
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
 	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
@@ -87,7 +87,7 @@ type ClientSecretPostObservation struct {
 
 type ClientSecretPostParameters struct {
 
-	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
+	// The OAuth client secret, sent to `token_endpoint` in the POST body.
 	// +kubebuilder:validation:Optional
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
@@ -178,29 +178,29 @@ type EnvironmentVariableParameters struct {
 
 type InjectionLocationInitParameters struct {
 
-	// Substitute when the placeholder appears in the request body. Defaults to false when header is true.
+	// Substitute when the placeholder appears in the request body. Defaults to `false` when `header` is `true`.
 	Body *bool `json:"body,omitempty" tf:"body,omitempty"`
 
-	// Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
+	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
 }
 
 type InjectionLocationObservation struct {
 
-	// Substitute when the placeholder appears in the request body. Defaults to false when header is true.
+	// Substitute when the placeholder appears in the request body. Defaults to `false` when `header` is `true`.
 	Body *bool `json:"body,omitempty" tf:"body,omitempty"`
 
-	// Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
+	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
 }
 
 type InjectionLocationParameters struct {
 
-	// Substitute when the placeholder appears in the request body. Defaults to false when header is true.
+	// Substitute when the placeholder appears in the request body. Defaults to `false` when `header` is `true`.
 	// +kubebuilder:validation:Optional
 	Body *bool `json:"body,omitempty" tf:"body,omitempty"`
 
-	// Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
+	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
 	// +kubebuilder:validation:Optional
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
 }
@@ -213,7 +213,9 @@ type McpOauthInitParameters struct {
 	// Change this number to send the current value of accessTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
 
-	// When access_token_wo expires, in RFC 3339.
+	// When `access_token_wo` expires, in RFC 3339.
+	//
+	// Must be in the future.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
 	// URL of the MCP server this credential authenticates against.
@@ -230,7 +232,9 @@ type McpOauthObservation struct {
 	// Change this number to send the current value of accessTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
 
-	// When access_token_wo expires, in RFC 3339.
+	// When `access_token_wo` expires, in RFC 3339.
+	//
+	// Must be in the future.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
 	// URL of the MCP server this credential authenticates against.
@@ -252,7 +256,9 @@ type McpOauthParameters struct {
 	// +kubebuilder:validation:Optional
 	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
 
-	// When access_token_wo expires, in RFC 3339.
+	// When `access_token_wo` expires, in RFC 3339.
+	//
+	// Must be in the future.
 	// +kubebuilder:validation:Optional
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
@@ -270,18 +276,24 @@ type McpOauthParameters struct {
 type NetworkingLimitedInitParameters struct {
 
 	// The destination hosts of the outbound requests that the credential's secret is substituted into.
+	//
+	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type NetworkingLimitedObservation struct {
 
 	// The destination hosts of the outbound requests that the credential's secret is substituted into.
+	//
+	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type NetworkingLimitedParameters struct {
 
 	// The destination hosts of the outbound requests that the credential's secret is substituted into.
+	//
+	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	// +kubebuilder:validation:Optional
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
@@ -472,7 +484,7 @@ type VaultCredentialInitParameters struct {
 	// Authentication configuration for the credential.
 	Auth *AuthInitParameters `json:"auth,omitempty" tf:"auth,omitempty"`
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// Human-readable name for the credential. Up to 255 characters.
@@ -504,7 +516,7 @@ type VaultCredentialObservation struct {
 	// Authentication configuration for the credential.
 	Auth *AuthObservation `json:"auth,omitempty" tf:"auth,omitempty"`
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// A timestamp in RFC 3339 format
@@ -513,7 +525,6 @@ type VaultCredentialObservation struct {
 	// Human-readable name for the credential. Up to 255 characters.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// The unique ID of the credential (vcrd_...).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
@@ -534,7 +545,7 @@ type VaultCredentialParameters struct {
 	// +kubebuilder:validation:Optional
 	Auth *AuthParameters `json:"auth,omitempty" tf:"auth,omitempty"`
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
