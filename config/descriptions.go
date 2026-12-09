@@ -16,13 +16,25 @@ const (
 	nestedSuffix     = "(see below for nested schema)"
 )
 
-// replaceNotes swaps the Terraform replace notes for the Crossplane behavior.
-var replaceNotes = strings.NewReplacer(
-	"Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.",
-	"Immutable after create. "+refused,
-	"Cannot be added or removed in place: configuring or removing it replaces (destroys and re-creates) the resource.",
-	"You cannot add or remove it after create. "+refused,
-)
+// terraformReplaceNote matches each wording of the Terraform note on a field
+// that forces replacement, such as "Cannot be updated in place: changing it
+// replaces (destroys and re-creates) the resource."
+var terraformReplaceNote = regexp.MustCompile(`Cannot [^.]*? in place: [^.]*?replaces \(destroys and re-creates\) the resource\.`)
+
+const immutable = "Immutable after create."
+
+// rewriteNotes swaps the Terraform replace notes for the Crossplane behavior.
+func rewriteNotes(text string) string {
+	return terraformReplaceNote.ReplaceAllStringFunc(text, func(note string) string {
+		if strings.HasPrefix(note, "Cannot be added or removed") {
+			return "You cannot add or remove it after create. " + refused
+		}
+		if strings.Contains(text, immutable) {
+			return refused
+		}
+		return immutable + " " + refused
+	})
+}
 
 // deletionProtectionDoc matches DeletionProtectionOff, which sends false when
 // the spec leaves the field unset.
@@ -59,7 +71,7 @@ func CrossplaneDescriptions() ujconfig.ResourceOption {
 				delete(docs, k)
 				continue
 			}
-			docs[k] = "- " + replaceNotes.Replace(v)
+			docs[k] = "- " + rewriteNotes(v)
 		}
 		rewriteSchemaDescriptions(r.TerraformResource)
 	}
@@ -75,7 +87,7 @@ func rewriteSchemaDescriptions(res *schema.Resource) {
 		return
 	}
 	for k, s := range res.Schema {
-		s.Description = replaceNotes.Replace(s.Description)
+		s.Description = rewriteNotes(s.Description)
 		if strings.HasSuffix(k, writeOnlyVersion) {
 			s.Description = writeOnlyVersionDoc(k)
 		}

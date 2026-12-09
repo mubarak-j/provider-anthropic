@@ -95,7 +95,8 @@ The provider does not copy choice objects from the API into the spec. If you lea
 - The external name has the format `<vault_id>/<credential_id>`. To import a credential, set only this annotation. The provider reads the vault ID from it.
 - Give secret values through `*WoSecretRef` fields, for example `auth.staticBearer.tokenWoSecretRef`. The provider never writes them to the managed resource or its status.
 - The provider sends a secret value only on create, or when its `*WoVersion` field changes. After you change the Kubernetes secret, raise the number in `tokenWoVersion`, for example from 1 to 2.
-- These fields are immutable after create: `vaultId`, `mcpServerUrl`, `tokenEndpoint`, `clientId`, `resource`, `secretName`, and the `tokenEndpointAuth` type. If you change one, the managed resource shows `diff contains fields that require resource replacement`. To change one, delete the managed resource and create a new one.
+- These fields are immutable after create: `vaultId`, `mcpServerUrl`, `tokenEndpoint`, `clientId`, `resource`, and `secretName`. If you change one, the managed resource shows `diff contains fields that require resource replacement`. To change one, delete the managed resource and create a new one.
+- After create, you cannot add or remove `auth.mcpOauth.refresh`. You also cannot switch `tokenEndpointAuth` to another type, for example from `clientSecretBasic` to `clientSecretPost`. The provider refuses these changes with the same error.
 - Delete VaultCredentials before their Vault, or together with it. When the Vault is deleted, the API deletes its credentials. A VaultCredential that is left then tries to create the credential again and shows `Vault not found` until you delete it.
 
 ### Environment
