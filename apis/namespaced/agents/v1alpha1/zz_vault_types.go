@@ -15,7 +15,7 @@ import (
 
 type VaultInitParameters struct {
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
@@ -34,7 +34,7 @@ type VaultObservation struct {
 	// When the vault was archived. Null if not archived.
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// A timestamp in RFC 3339 format
@@ -46,7 +46,6 @@ type VaultObservation struct {
 	// Human-readable name for the vault. 1-255 characters.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// The unique ID of the vault (vlt_...).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
@@ -59,7 +58,7 @@ type VaultObservation struct {
 
 type VaultParameters struct {
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 

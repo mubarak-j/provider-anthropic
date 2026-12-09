@@ -73,7 +73,7 @@ type ConfigParameters struct {
 
 type EnvironmentInitParameters struct {
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// Environment configuration
@@ -102,7 +102,7 @@ type EnvironmentObservation struct {
 	// RFC 3339 timestamp when environment was archived, or null if not archived
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// Environment configuration
@@ -117,7 +117,6 @@ type EnvironmentObservation struct {
 	// Optional description of the environment
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// Environment identifier (e.g., 'env_...')
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// User-provided metadata key-value pairs
@@ -137,7 +136,7 @@ type EnvironmentObservation struct {
 
 type EnvironmentParameters struct {
 
-	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
@@ -170,10 +169,10 @@ type EnvironmentParameters struct {
 
 type LimitedInitParameters struct {
 
-	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
+	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
 	AllowMcpServers *bool `json:"allowMcpServers,omitempty" tf:"allow_mcp_servers,omitempty"`
 
-	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
+	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
 	AllowPackageManagers *bool `json:"allowPackageManagers,omitempty" tf:"allow_package_managers,omitempty"`
 
 	// Specifies domains the container can reach.
@@ -182,10 +181,10 @@ type LimitedInitParameters struct {
 
 type LimitedObservation struct {
 
-	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
+	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
 	AllowMcpServers *bool `json:"allowMcpServers,omitempty" tf:"allow_mcp_servers,omitempty"`
 
-	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
+	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
 	AllowPackageManagers *bool `json:"allowPackageManagers,omitempty" tf:"allow_package_managers,omitempty"`
 
 	// Specifies domains the container can reach.
@@ -194,11 +193,11 @@ type LimitedObservation struct {
 
 type LimitedParameters struct {
 
-	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the allowed_hosts array. Defaults to false.
+	// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`.
 	// +kubebuilder:validation:Optional
 	AllowMcpServers *bool `json:"allowMcpServers,omitempty" tf:"allow_mcp_servers,omitempty"`
 
-	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the allowed_hosts array. Defaults to false on creation. Must be true when packages are specified.
+	// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowed_hosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
 	// +kubebuilder:validation:Optional
 	AllowPackageManagers *bool `json:"allowPackageManagers,omitempty" tf:"allow_package_managers,omitempty"`
 
