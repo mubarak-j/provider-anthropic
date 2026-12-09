@@ -1,0 +1,28 @@
+apiVersion: agents.anthropic.m.crossplane.io/v1alpha1
+kind: Environment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: agents/v1alpha1/environment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: crossplane-example
+    description: Environment managed by Crossplane.
+    config:
+      cloud:
+        networking:
+          limited:
+            allowedHosts:
+              - pypi.org
+            allowPackageManagers: true
+        packages:
+          pip:
+            - requests
+    metadata:
+      managed-by: crossplane
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
