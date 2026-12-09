@@ -8,8 +8,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 )
 
+const credID = "vcrd_2"
+
 func TestMissingID(t *testing.T) {
-	notFound := missingID("vault_id")
+	notFound := missingID(vaultIDParam)
 	diag := func(sev tfprotov6.DiagnosticSeverity, detail string) []*tfprotov6.Diagnostic {
 		return []*tfprotov6.Diagnostic{{Severity: sev, Summary: "Request to the Anthropic API failed", Detail: detail}}
 	}
@@ -40,10 +42,18 @@ func TestVaultCredentialExternalName(t *testing.T) {
 		want         string
 		wantErr      bool
 	}{
-		"Full":     {externalName: "vlt_1/vcrd_2", want: "vcrd_2"},
+		"Full":     {externalName: "vlt_1/vcrd_2", want: credID},
 		"NotYet":   {externalName: ""},
-		"NoVault":  {externalName: "vcrd_2", wantErr: true},
+		"NoVault":  {externalName: credID, wantErr: true},
 		"NoCredID": {externalName: "vlt_1/", wantErr: true},
+	}
+	// An import annotation whose vault differs from the spec must fail, or the
+	// read misses and the provider creates a second credential.
+	if _, err := e.GetIDFn(context.Background(), "vlt_A/vcrd_2", map[string]any{vaultIDParam: "vlt_B"}, nil); err == nil || !strings.Contains(err.Error(), "vlt_B") {
+		t.Fatalf("vault mismatch: got %v, want an error that names vlt_B", err)
+	}
+	if got, err := e.GetIDFn(context.Background(), "vlt_A/vcrd_2", map[string]any{vaultIDParam: "vlt_A"}, nil); err != nil || got != credID {
+		t.Fatalf("matching vault: got %q, %v", got, err)
 	}
 	for name, tc := range idCases {
 		t.Run("GetIDFn/"+name, func(t *testing.T) {
@@ -65,9 +75,9 @@ func TestVaultCredentialExternalName(t *testing.T) {
 		want    string
 		wantErr bool
 	}{
-		"Full":    {state: map[string]any{"vault_id": "vlt_1", "id": "vcrd_2"}, want: "vlt_1/vcrd_2"},
-		"NoID":    {state: map[string]any{"vault_id": "vlt_1"}, wantErr: true},
-		"NoVault": {state: map[string]any{"id": "vcrd_2"}, wantErr: true},
+		"Full":    {state: map[string]any{vaultIDParam: "vlt_1", "id": credID}, want: "vlt_1/vcrd_2"},
+		"NoID":    {state: map[string]any{vaultIDParam: "vlt_1"}, wantErr: true},
+		"NoVault": {state: map[string]any{"id": credID}, wantErr: true},
 	}
 	for name, tc := range nameCases {
 		t.Run("GetExternalNameFn/"+name, func(t *testing.T) {
@@ -87,13 +97,13 @@ func TestVaultCredentialExternalName(t *testing.T) {
 		want         any
 	}{
 		"FromExternalName": {params: map[string]any{}, externalName: "vlt_1/vcrd_2", want: "vlt_1"},
-		"SpecWins":         {params: map[string]any{"vault_id": "vlt_9"}, externalName: "vlt_1/vcrd_2", want: "vlt_9"},
+		"SpecWins":         {params: map[string]any{vaultIDParam: "vlt_9"}, externalName: "vlt_1/vcrd_2", want: "vlt_9"},
 		"NotYet":           {params: map[string]any{}, externalName: ""},
 	}
 	for name, tc := range argCases {
 		t.Run("SetIdentifierArgumentFn/"+name, func(t *testing.T) {
 			e.SetIdentifierArgumentFn(tc.params, tc.externalName)
-			if got := tc.params["vault_id"]; got != tc.want {
+			if got := tc.params[vaultIDParam]; got != tc.want {
 				t.Fatalf("vault_id = %v, want %v", got, tc.want)
 			}
 		})
