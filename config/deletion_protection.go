@@ -15,8 +15,9 @@ func DeletionProtectionOff() ujconfig.ResourceOption {
 		if _, ok := r.TerraformResource.Schema[deletionProtection]; !ok {
 			return
 		}
-		r.TerraformConfigurationInjector = func(jsonMap map[string]any, tfMap map[string]any) error {
-			if _, ok := jsonMap["deletionProtection"]; !ok {
+		// tfMap already holds spec.forProvider merged with spec.initProvider.
+		r.TerraformConfigurationInjector = func(_ map[string]any, tfMap map[string]any) error {
+			if _, ok := tfMap[deletionProtection]; !ok {
 				tfMap[deletionProtection] = false
 			}
 			return nil

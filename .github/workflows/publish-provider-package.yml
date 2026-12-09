@@ -14,6 +14,10 @@ on:
 
 jobs:
   publish-provider-package:
+    # The default workflow token is read-only, and pushing to GHCR needs packages: write.
+    permissions:
+      contents: read
+      packages: write
     uses: crossplane-contrib/provider-workflows/.github/workflows/publish-provider.yml@d8bb2978c8987635b2fddb5bd9c2868bd14117b0 # main
     with:
       repository: provider-anthropic

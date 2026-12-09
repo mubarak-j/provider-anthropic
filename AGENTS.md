@@ -29,12 +29,17 @@ Files with the `zz_` prefix, `package/crds/`, and `examples-generated/` are gene
 - If a GA resource and a `beta_` resource cover the same object, ship only the GA one.
 - New kinds start at `v1alpha1`.
 - The external name must match the Terraform import ID format. Put the format in a comment in `config/external_name.go`.
-- The Terraform provider defaults `deletion_protection` to `true`. If the field is unset, `DeletionProtectionOff` in `config/deletion_protection.go` sends `false`, so deletes work.
-- The credentials secret holds JSON with `api_key` and optional `workspace_id`. `internal/clients/anthropic.go` passes only these keys.
+- The Terraform provider defaults `deletion_protection` to `true`. If the field is unset in both `forProvider` and `initProvider`, `DeletionProtectionOff` in `config/deletion_protection.go` sends `false`, so deletes work.
+- The credentials secret holds JSON with `api_key`, `organization_id`, and optional `workspace_id`. `internal/clients/anthropic.go` passes only these keys and refuses a secret without `api_key` or `organization_id`.
+- `organization_id` is the organization UUID, or `unchecked` to skip the organization check. The check costs one or two API requests on each reconcile.
 
 ## Local testing
 
 The local kubeconfig holds work clusters. If you run `kubectl` or `make run`, first set `KUBECONFIG` to a file that holds only the `colima` context.
+
+A build and unit tests never call the Terraform provider `Configure` function. A resource is done only after it creates, updates, and deletes on the local cluster against the real API.
+
+The publish workflow needs `packages: write`, because the repository's default workflow token is read-only.
 
 ## Planning documents
 

@@ -26,9 +26,33 @@ const (
 )
 
 // credentialKeys are the keys of the credentials secret that the provider
-// passes to the Terraform provider configuration. An organization-scoped API
-// key needs workspace_id for calls outside the Admin API.
-var credentialKeys = []string{"api_key", "workspace_id"}
+// passes to the Terraform provider configuration. organization_id is the
+// organization UUID, or "unchecked" to skip the organization check. An
+// organization-scoped API key also needs workspace_id for calls outside the
+// Admin API.
+var credentialKeys = []string{"api_key", "organization_id", "workspace_id"}
+
+// requiredCredentialKeys must be set. Without api_key, the Terraform provider
+// falls back to credentials in the provider pod environment.
+var requiredCredentialKeys = []string{"api_key", "organization_id"}
+
+// terraformConfiguration returns the Terraform provider configuration for the
+// given credentials. It passes only the keys that the secret sets, so the
+// Terraform provider can apply its own defaults.
+func terraformConfiguration(creds map[string]string) (map[string]any, error) {
+	for _, k := range requiredCredentialKeys {
+		if creds[k] == "" {
+			return nil, errors.Errorf("credentials must set %q", k)
+		}
+	}
+	cfg := map[string]any{}
+	for _, k := range credentialKeys {
+		if v := creds[k]; v != "" {
+			cfg[k] = v
+		}
+	}
+	return cfg, nil
+}
 
 // TerraformSetupBuilder builds Terraform a terraform.SetupFn function which
 // returns Terraform provider setup configuration
@@ -56,14 +80,13 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 			return ps, errors.Wrap(err, errUnmarshalCredentials)
 		}
 
-		// Set credentials in Terraform provider configuration. Pass only the
-		// keys that the secret sets, so the provider can apply its own defaults.
-		ps.Configuration = map[string]any{}
-		for _, k := range credentialKeys {
-			if v := creds[k]; v != "" {
-				ps.Configuration[k] = v
-			}
+		if ps.Configuration, err = terraformConfiguration(creds); err != nil {
+			return ps, err
 		}
+		// A new provider for each connection keeps the credentials of
+		// different provider configurations apart. Its Configure call checks
+		// the organization with one or two API requests, unless
+		// organization_id is "unchecked".
 		ps.FrameworkProvider = xpprovider.GetProvider(providerVersion)
 		return ps, nil
 	}
