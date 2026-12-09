@@ -1,7 +1,10 @@
 package config
 
 import (
+	"context"
 	"strings"
+
+	"github.com/pkg/errors"
 
 	"github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
@@ -12,6 +15,40 @@ import (
 var ExternalNameConfigs = map[string]config.ExternalName{
 	// The API assigns the ID. Import: <vault_id>
 	"anthropic_beta_vault": fromProvider("vault_id"),
+	// The API assigns the ID. Import: <environment_id>
+	"anthropic_beta_environment": fromProvider("environment_id"),
+	// The API assigns the ID. Import: <vault_id>/<credential_id>
+	"anthropic_beta_vault_credential": vaultCredentialExternalName(),
+	// The API assigns the ID. Import: <agent_id>
+	"anthropic_beta_agent": fromProvider("agent_id"),
+}
+
+const vaultCredentialFormat = "<vault_id>/<credential_id>"
+
+// vaultCredentialExternalName matches the Terraform import format
+// <vault_id>/<credential_id>. The Terraform state id holds only the credential
+// ID, so GetIDFn drops the vault ID.
+func vaultCredentialExternalName() config.ExternalName {
+	e := fromProvider("credential_id")
+	e.GetIDFn = func(_ context.Context, externalName string, _ map[string]any, _ map[string]any) (string, error) {
+		if externalName == "" {
+			return "", nil
+		}
+		vault, id, ok := strings.Cut(externalName, "/")
+		if !ok || vault == "" || id == "" {
+			return "", errors.Errorf("external name %q must have the format %s", externalName, vaultCredentialFormat)
+		}
+		return id, nil
+	}
+	e.GetExternalNameFn = func(tfstate map[string]any) (string, error) {
+		vault, _ := tfstate["vault_id"].(string)
+		id, _ := tfstate["id"].(string)
+		if vault == "" || id == "" {
+			return "", errors.Errorf("state must hold vault_id and id to build %s", vaultCredentialFormat)
+		}
+		return vault + "/" + id, nil
+	}
+	return e
 }
 
 // fromProvider is config.IdentifierFromProvider for a resource whose API

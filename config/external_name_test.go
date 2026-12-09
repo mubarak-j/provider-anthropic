@@ -1,6 +1,8 @@
 package config
 
 import (
+	"context"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
@@ -27,5 +29,60 @@ func TestMissingID(t *testing.T) {
 				t.Fatalf("got %v, want %v", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestVaultCredentialExternalName(t *testing.T) {
+	e := vaultCredentialExternalName()
+
+	idCases := map[string]struct {
+		externalName string
+		want         string
+		wantErr      bool
+	}{
+		"Full":     {externalName: "vlt_1/vcrd_2", want: "vcrd_2"},
+		"NotYet":   {externalName: ""},
+		"NoVault":  {externalName: "vcrd_2", wantErr: true},
+		"NoCredID": {externalName: "vlt_1/", wantErr: true},
+	}
+	for name, tc := range idCases {
+		t.Run("GetIDFn/"+name, func(t *testing.T) {
+			got, err := e.GetIDFn(context.Background(), tc.externalName, nil, nil)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("err = %v, wantErr %v", err, tc.wantErr)
+			}
+			if err != nil && !strings.Contains(err.Error(), "<vault_id>/<credential_id>") {
+				t.Fatalf("error %q does not name the format", err)
+			}
+			if got != tc.want {
+				t.Fatalf("got %q, want %q", got, tc.want)
+			}
+		})
+	}
+
+	nameCases := map[string]struct {
+		state   map[string]any
+		want    string
+		wantErr bool
+	}{
+		"Full":    {state: map[string]any{"vault_id": "vlt_1", "id": "vcrd_2"}, want: "vlt_1/vcrd_2"},
+		"NoID":    {state: map[string]any{"vault_id": "vlt_1"}, wantErr: true},
+		"NoVault": {state: map[string]any{"id": "vcrd_2"}, wantErr: true},
+	}
+	for name, tc := range nameCases {
+		t.Run("GetExternalNameFn/"+name, func(t *testing.T) {
+			got, err := e.GetExternalNameFn(tc.state)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("err = %v, wantErr %v", err, tc.wantErr)
+			}
+			if got != tc.want {
+				t.Fatalf("got %q, want %q", got, tc.want)
+			}
+		})
+	}
+
+	missing := []*tfprotov6.Diagnostic{{Severity: tfprotov6.DiagnosticSeverityError, Detail: "missing required credential_id parameter"}}
+	if !e.IsNotFoundDiagnosticFn(missing) {
+		t.Fatal("missing credential_id must count as not found")
 	}
 }
