@@ -12,16 +12,16 @@ func TestTerraformConfiguration(t *testing.T) {
 		wantErr bool
 	}{
 		"Required": {
-			creds: map[string]string{"api_key": "k", "organization_id": "unchecked"},
-			want:  map[string]any{"api_key": "k", "organization_id": "unchecked"},
+			creds: map[string]string{keyAPIKey: "k", keyOrganizationID: "unchecked"},
+			want:  map[string]any{keyAPIKey: "k", keyOrganizationID: "unchecked"},
 		},
 		"WorkspaceAndUnknownKey": {
-			creds: map[string]string{"api_key": "k", "organization_id": "o", "workspace_id": "w", "base_url": "x"},
-			want:  map[string]any{"api_key": "k", "organization_id": "o", "workspace_id": "w"},
+			creds: map[string]string{keyAPIKey: "k", keyOrganizationID: "o", keyWorkspaceID: "w", "base_url": "x"},
+			want:  map[string]any{keyAPIKey: "k", keyOrganizationID: "o", keyWorkspaceID: "w"},
 		},
-		"MissingAPIKey":         {creds: map[string]string{"organization_id": "o"}, wantErr: true},
-		"MissingOrganizationID": {creds: map[string]string{"api_key": "k"}, wantErr: true},
-		"EmptyAPIKey":           {creds: map[string]string{"api_key": "", "organization_id": "o"}, wantErr: true},
+		"MissingAPIKey":         {creds: map[string]string{keyOrganizationID: "o"}, wantErr: true},
+		"MissingOrganizationID": {creds: map[string]string{keyAPIKey: "k"}, wantErr: true},
+		"EmptyAPIKey":           {creds: map[string]string{keyAPIKey: "", keyOrganizationID: "o"}, wantErr: true},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {

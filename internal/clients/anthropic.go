@@ -25,16 +25,23 @@ const (
 	errUnmarshalCredentials = "cannot unmarshal anthropic credentials as JSON"
 )
 
+// Keys of the credentials secret.
+const (
+	keyAPIKey         = "api_key"
+	keyOrganizationID = "organization_id"
+	keyWorkspaceID    = "workspace_id"
+)
+
 // credentialKeys are the keys of the credentials secret that the provider
 // passes to the Terraform provider configuration. organization_id is the
 // organization UUID, or "unchecked" to skip the organization check.
 // workspace_id is a guard, not a header: it requires a key scoped to that
 // workspace and refuses an organization-level key.
-var credentialKeys = []string{"api_key", "organization_id", "workspace_id"}
+var credentialKeys = []string{keyAPIKey, keyOrganizationID, keyWorkspaceID}
 
 // requiredCredentialKeys must be set. Without api_key, the Terraform provider
 // falls back to credentials in the provider pod environment.
-var requiredCredentialKeys = []string{"api_key", "organization_id"}
+var requiredCredentialKeys = []string{keyAPIKey, keyOrganizationID}
 
 // terraformConfiguration returns the Terraform provider configuration for the
 // given credentials. It passes only the keys that the secret sets, so the
