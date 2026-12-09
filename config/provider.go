@@ -37,6 +37,7 @@ func GetProviderNamespaced() *ujconfig.Provider {
 			ExternalNameConfigurations(),
 			DeletionProtectionOff(),
 			OnlyOneOf(),
+			SkipLateInitOfChoiceParents(),
 		),
 		ujconfig.WithExampleManifestConfiguration(ujconfig.ExampleManifestConfiguration{
 			ManagedResourceNamespace: "crossplane-system",

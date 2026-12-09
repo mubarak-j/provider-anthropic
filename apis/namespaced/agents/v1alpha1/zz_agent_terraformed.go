@@ -118,6 +118,15 @@ func (tr *Agent) LateInitialize(attrs []byte) (bool, error) {
 		return false, errors.Wrap(err, "failed to unmarshal Terraform state parameters for late-initialization")
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
+	opts = append(opts, resource.WithNameFilter("ExecutionIdentity"))
+	opts = append(opts, resource.WithNameFilter("Multiagent.Coordinator.Agents"))
+	opts = append(opts, resource.WithNameFilter("Multiagent.Multiagent20261001.Advisor"))
+	opts = append(opts, resource.WithNameFilter("Multiagent.Multiagent20261001.Subagents"))
+	opts = append(opts, resource.WithNameFilter("Multiagent.Multiagent20261001.Subagents.Enabled.PredefinedAgents"))
+	opts = append(opts, resource.WithNameFilter("Multiagent.Multiagent20261001.Workflows"))
+	opts = append(opts, resource.WithNameFilter("Multiagent.Multiagent20261001.Workflows.Enabled.PredefinedAgents"))
+	opts = append(opts, resource.WithNameFilter("Tools.AgentToolset20260401.Configs.WebFetch.URLSources.ClientToolResults"))
+	opts = append(opts, resource.WithNameFilter("Tools.AgentToolset20260401.Configs.WebFetch.URLSources.ServerToolResults"))
 
 	li := resource.NewGenericLateInitializer(opts...)
 	return li.LateInitialize(&tr.Spec.ForProvider, params)
