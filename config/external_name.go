@@ -6,7 +6,10 @@ import (
 
 // ExternalNameConfigs contains all external name configurations for this
 // provider.
-var ExternalNameConfigs = map[string]config.ExternalName{}
+var ExternalNameConfigs = map[string]config.ExternalName{
+	// The API assigns the ID. Import: <vault_id>
+	"anthropic_beta_vault": config.IdentifierFromProvider,
+}
 
 // ExternalNameConfigurations applies all external name configs listed in the
 // table ExternalNameConfigs and sets the version of those resources to v1beta1

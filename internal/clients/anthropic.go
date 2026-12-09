@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
+	"github.com/anthropics/terraform-provider-anthropic/xpprovider"
+
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/pkg/errors"
 	"k8s.io/apimachinery/pkg/types"
@@ -23,6 +25,11 @@ const (
 	errExtractCredentials   = "cannot extract credentials"
 	errUnmarshalCredentials = "cannot unmarshal anthropic credentials as JSON"
 )
+
+// credentialKeys are the keys of the credentials secret that the provider
+// passes to the Terraform provider configuration. An organization-scoped API
+// key needs workspace_id for calls outside the Admin API.
+var credentialKeys = []string{"api_key", "workspace_id"}
 
 // TerraformSetupBuilder builds Terraform a terraform.SetupFn function which
 // returns Terraform provider setup configuration
@@ -50,10 +57,15 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 			return ps, errors.Wrap(err, errUnmarshalCredentials)
 		}
 
-		// Set credentials in Terraform provider configuration.
-		ps.Configuration = map[string]any{
-			"api_key": creds["api_key"],
+		// Set credentials in Terraform provider configuration. Pass only the
+		// keys that the secret sets, so the provider can apply its own defaults.
+		ps.Configuration = map[string]any{}
+		for _, k := range credentialKeys {
+			if v := creds[k]; v != "" {
+				ps.Configuration[k] = v
+			}
 		}
+		ps.FrameworkProvider = xpprovider.GetProvider(providerVersion)
 		return ps, nil
 	}
 }
