@@ -20,7 +20,7 @@ jobs:
       packages: write
     uses: crossplane-contrib/provider-workflows/.github/workflows/publish-provider.yml@d8bb2978c8987635b2fddb5bd9c2868bd14117b0 # main
     with:
-      repository: provider-anthropic
+      repository: provider-upjet-anthropic
       registry_org: mubarak-j
       version: ${{ github.event.inputs.version }}
       go-version: ${{ github.event.inputs.go-version }}

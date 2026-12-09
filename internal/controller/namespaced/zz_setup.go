@@ -9,8 +9,8 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
-	vault "github.com/mubarak-j/provider-anthropic/internal/controller/namespaced/agents/vault"
-	providerconfig "github.com/mubarak-j/provider-anthropic/internal/controller/namespaced/providerconfig"
+	vault "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/agents/vault"
+	providerconfig "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/providerconfig"
 )
 
 // Setup creates all controllers with the supplied logger and adds them to

@@ -7,12 +7,12 @@ import (
 	"github.com/anthropics/terraform-provider-anthropic/xpprovider"
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
 
-	agentsNamespaced "github.com/mubarak-j/provider-anthropic/config/namespaced/agents"
+	agentsNamespaced "github.com/mubarak-j/provider-upjet-anthropic/config/namespaced/agents"
 )
 
 const (
 	resourcePrefix = "anthropic"
-	modulePath     = "github.com/mubarak-j/provider-anthropic"
+	modulePath     = "github.com/mubarak-j/provider-upjet-anthropic"
 
 	// TerraformProviderVersion must match TERRAFORM_PROVIDER_VERSION in the Makefile.
 	TerraformProviderVersion = "0.1.0"

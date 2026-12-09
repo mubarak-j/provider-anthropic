@@ -1,4 +1,4 @@
-module github.com/mubarak-j/provider-anthropic
+module github.com/mubarak-j/provider-upjet-anthropic
 
 go 1.27.4
 

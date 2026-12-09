@@ -13,7 +13,7 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/terraform"
 
-	namespacedv1beta1 "github.com/mubarak-j/provider-anthropic/apis/namespaced/v1beta1"
+	namespacedv1beta1 "github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/v1beta1"
 )
 
 const (

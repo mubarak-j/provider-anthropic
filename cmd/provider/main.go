@@ -39,12 +39,12 @@ import (
 
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
 
-	apisNamespaced "github.com/mubarak-j/provider-anthropic/apis/namespaced"
-	"github.com/mubarak-j/provider-anthropic/config"
-	"github.com/mubarak-j/provider-anthropic/internal/clients"
-	controllerNamespaced "github.com/mubarak-j/provider-anthropic/internal/controller/namespaced"
-	"github.com/mubarak-j/provider-anthropic/internal/features"
-	"github.com/mubarak-j/provider-anthropic/internal/version"
+	apisNamespaced "github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced"
+	"github.com/mubarak-j/provider-upjet-anthropic/config"
+	"github.com/mubarak-j/provider-upjet-anthropic/internal/clients"
+	controllerNamespaced "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced"
+	"github.com/mubarak-j/provider-upjet-anthropic/internal/features"
+	"github.com/mubarak-j/provider-upjet-anthropic/internal/version"
 )
 
 const (
@@ -88,7 +88,7 @@ func main() {
 	kingpin.MustParse(app.Parse(os.Args[1:]))
 
 	zl := zap.New(zap.UseDevMode(*debug))
-	log := logging.NewLogrLogger(zl.WithName("provider-anthropic"))
+	log := logging.NewLogrLogger(zl.WithName("provider-upjet-anthropic"))
 	if *debug {
 		// The controller-runtime runs with a no-op logger by default. It is
 		// *very* verbose even at info level, so we only provide it a real
@@ -143,7 +143,7 @@ func main() {
 	mgr, err := ctrl.NewManager(cfg, ctrl.Options{
 		Scheme:           scheme,
 		LeaderElection:   *leaderElection,
-		LeaderElectionID: "crossplane-leader-election-provider-anthropic",
+		LeaderElectionID: "crossplane-leader-election-provider-upjet-anthropic",
 		Cache: cache.Options{
 			SyncPeriod: syncPeriod,
 			ByObject: map[client.Object]cache.ByObject{

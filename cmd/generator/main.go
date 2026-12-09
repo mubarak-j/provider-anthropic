@@ -8,7 +8,7 @@ import (
 	"github.com/crossplane/upjet/v2/pkg/pipeline"
 	tjtypes "github.com/crossplane/upjet/v2/pkg/types"
 
-	"github.com/mubarak-j/provider-anthropic/config"
+	"github.com/mubarak-j/provider-upjet-anthropic/config"
 )
 
 func main() {
