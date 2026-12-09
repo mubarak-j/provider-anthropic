@@ -12,4 +12,17 @@ func Configure(p *ujconfig.Provider) {
 		r.ShortGroup = shortGroup
 		r.Kind = "Vault"
 	})
+	p.AddResourceConfigurator("anthropic_beta_environment", func(r *ujconfig.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "Environment"
+	})
+	p.AddResourceConfigurator("anthropic_beta_vault_credential", func(r *ujconfig.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "VaultCredential"
+		r.References["vault_id"] = ujconfig.Reference{TerraformName: "anthropic_beta_vault"}
+	})
+	p.AddResourceConfigurator("anthropic_beta_agent", func(r *ujconfig.Resource) {
+		r.ShortGroup = shortGroup
+		r.Kind = "Agent"
+	})
 }

@@ -9,7 +9,10 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
+	agent "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/agents/agent"
+	environment "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/agents/environment"
 	vault "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/agents/vault"
+	vaultcredential "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/agents/vaultcredential"
 	providerconfig "github.com/mubarak-j/provider-upjet-anthropic/internal/controller/namespaced/providerconfig"
 )
 
@@ -17,7 +20,10 @@ import (
 // the supplied manager.
 func Setup(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		agent.Setup,
+		environment.Setup,
 		vault.Setup,
+		vaultcredential.Setup,
 		providerconfig.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -31,7 +37,10 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 // the supplied manager gated.
 func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		agent.SetupGated,
+		environment.SetupGated,
 		vault.SetupGated,
+		vaultcredential.SetupGated,
 		providerconfig.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -44,7 +53,10 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 // SetupWebhookWithManager registers conversion webhooks for all resource kinds in the group.
 func SetupWebhookWithManager(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
+		agent.SetupWebhookWithManager,
+		environment.SetupWebhookWithManager,
 		vault.SetupWebhookWithManager,
+		vaultcredential.SetupWebhookWithManager,
 		providerconfig.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
