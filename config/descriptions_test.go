@@ -50,3 +50,42 @@ func TestSharedLeafNamesKeepOwnDescription(t *testing.T) {
 		}
 	}
 }
+
+func TestRewriteNotes(t *testing.T) {
+	cases := map[string]struct {
+		in, want string
+	}{
+		"Changing": {
+			in:   "URL.\nCannot be updated in place: changing it replaces (destroys and re-creates) the resource.",
+			want: "URL.\nImmutable after create. " + refused,
+		},
+		"ConfiguringADifferentValue": {
+			in:   "Name.\nCannot be updated in place: configuring a different value replaces (destroys and re-creates) the resource.",
+			want: "Name.\nImmutable after create. " + refused,
+		},
+		"AddOrRemove": {
+			in:   "Refresh.\nCannot be added or removed in place: configuring or removing it replaces (destroys and re-creates) the resource.",
+			want: "Refresh.\nYou cannot add or remove it after create. " + refused,
+		},
+		"AlreadySaysImmutable": {
+			in:   "Name of the environment variable. Immutable after create.\nCannot be updated in place: changing it replaces (destroys and re-creates) the resource.",
+			want: "Name of the environment variable. Immutable after create.\n" + refused,
+		},
+		"NoNote": {in: "Plain text.", want: "Plain text."},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			if got := rewriteNotes(tc.in); got != tc.want {
+				t.Fatalf("got  %q\nwant %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestSecretNameSaysImmutableOnce(t *testing.T) {
+	r := GetProviderNamespaced().Resources["anthropic_beta_vault_credential"]
+	d := ujconfig.GetSchema(r.TerraformResource, "auth.environment_variable.secret_name").Description
+	if n := strings.Count(d, "Immutable after create"); n != 1 {
+		t.Fatalf("%q says it %d times", d, n)
+	}
+}

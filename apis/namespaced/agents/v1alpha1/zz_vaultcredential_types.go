@@ -105,7 +105,7 @@ type EnvironmentVariableInitParameters struct {
 	Networking *EnvironmentVariableNetworkingInitParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
 	// Name of the environment variable. Immutable after create.
-	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
+	// Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
 	// The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
@@ -145,7 +145,7 @@ type EnvironmentVariableObservation struct {
 	Networking *EnvironmentVariableNetworkingObservation `json:"networking,omitempty" tf:"networking,omitempty"`
 
 	// Name of the environment variable. Immutable after create.
-	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
+	// Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
 	// Change this number to send the current value of secretValueWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
@@ -163,7 +163,7 @@ type EnvironmentVariableParameters struct {
 	Networking *EnvironmentVariableNetworkingParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
 	// Name of the environment variable. Immutable after create.
-	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
+	// Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
