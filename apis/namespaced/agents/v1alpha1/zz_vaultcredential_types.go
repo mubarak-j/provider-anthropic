@@ -14,325 +14,274 @@ import (
 )
 
 type AuthInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	EnvironmentVariable *EnvironmentVariableInitParameters `json:"environmentVariable,omitempty" tf:"environment_variable,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// Authentication configuration for the credential.
 	McpOauth *McpOauthInitParameters `json:"mcpOauth,omitempty" tf:"mcp_oauth,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	StaticBearer *StaticBearerInitParameters `json:"staticBearer,omitempty" tf:"static_bearer,omitempty"`
 }
 
 type AuthObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	EnvironmentVariable *EnvironmentVariableObservation `json:"environmentVariable,omitempty" tf:"environment_variable,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// Authentication configuration for the credential.
 	McpOauth *McpOauthObservation `json:"mcpOauth,omitempty" tf:"mcp_oauth,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	StaticBearer *StaticBearerObservation `json:"staticBearer,omitempty" tf:"static_bearer,omitempty"`
 }
 
 type AuthParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	EnvironmentVariable *EnvironmentVariableParameters `json:"environmentVariable,omitempty" tf:"environment_variable,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// Authentication configuration for the credential.
 	// +kubebuilder:validation:Optional
 	McpOauth *McpOauthParameters `json:"mcpOauth,omitempty" tf:"mcp_oauth,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	StaticBearer *StaticBearerParameters `json:"staticBearer,omitempty" tf:"static_bearer,omitempty"`
 }
 
 type ClientSecretBasicInitParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
-	// The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
+	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
 }
 
 type ClientSecretBasicObservation struct {
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
 }
 
 type ClientSecretBasicParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
-	// The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
+	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	// +kubebuilder:validation:Optional
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	// +kubebuilder:validation:Optional
 	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
 }
 
 type ClientSecretPostInitParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
-	// The OAuth client secret, sent to `token_endpoint` in the POST body.
+	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
 }
 
 type ClientSecretPostObservation struct {
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
 }
 
 type ClientSecretPostParameters struct {
 
-	// only) The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
-	// The OAuth client secret, sent to `token_endpoint` in the POST body.
+	// The OAuth client secret, sent to token_endpoint with HTTP Basic authentication.
 	// +kubebuilder:validation:Optional
 	ClientSecretWoSecretRef *v2.LocalSecretKeySelector `json:"clientSecretWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever client_secret_wo changes: a change sends the configured client_secret_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `client_secret_wo` changes: a change sends the configured `client_secret_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of clientSecretWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	// +kubebuilder:validation:Optional
 	ClientSecretWoVersion *float64 `json:"clientSecretWoVersion,omitempty" tf:"client_secret_wo_version,omitempty"`
 }
 
 type EnvironmentVariableInitParameters struct {
 
-	// (Attributes) Where in the outbound request the secret value may be substituted. (see below for nested schema)
+	// Where in the outbound request the secret value may be substituted.
 	InjectionLocation *InjectionLocationInitParameters `json:"injectionLocation,omitempty" tf:"injection_location,omitempty"`
 
-	// (Attributes) Outbound hosts the secret value is substituted on. (see below for nested schema)
+	// Outbound hosts the secret value is substituted on.
 	Networking *EnvironmentVariableNetworkingInitParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
-	// creates) the resource.
 	// Name of the environment variable. Immutable after create.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
-	// only) The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
 	// The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
 	SecretValueWoSecretRef *v2.LocalSecretKeySelector `json:"secretValueWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever secret_value_wo changes: a change sends the configured secret_value_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `secret_value_wo` changes: a change sends the configured `secret_value_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of secretValueWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
 }
 
 type EnvironmentVariableNetworkingInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Limited *NetworkingLimitedInitParameters `json:"limited,omitempty" tf:"limited,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Unrestricted *NetworkingUnrestrictedInitParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
 }
 
 type EnvironmentVariableNetworkingObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Limited *NetworkingLimitedObservation `json:"limited,omitempty" tf:"limited,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Unrestricted *NetworkingUnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
 }
 
 type EnvironmentVariableNetworkingParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Limited *NetworkingLimitedParameters `json:"limited,omitempty" tf:"limited,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Unrestricted *NetworkingUnrestrictedParameters `json:"unrestricted,omitempty" tf:"unrestricted,omitempty"`
 }
 
 type EnvironmentVariableObservation struct {
 
-	// (Attributes) Where in the outbound request the secret value may be substituted. (see below for nested schema)
+	// Where in the outbound request the secret value may be substituted.
 	InjectionLocation *InjectionLocationObservation `json:"injectionLocation,omitempty" tf:"injection_location,omitempty"`
 
-	// (Attributes) Outbound hosts the secret value is substituted on. (see below for nested schema)
+	// Outbound hosts the secret value is substituted on.
 	Networking *EnvironmentVariableNetworkingObservation `json:"networking,omitempty" tf:"networking,omitempty"`
 
-	// creates) the resource.
 	// Name of the environment variable. Immutable after create.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
-	// Set this to any number and change it whenever secret_value_wo changes: a change sends the configured secret_value_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `secret_value_wo` changes: a change sends the configured `secret_value_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of secretValueWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
 }
 
 type EnvironmentVariableParameters struct {
 
-	// (Attributes) Where in the outbound request the secret value may be substituted. (see below for nested schema)
+	// Where in the outbound request the secret value may be substituted.
 	// +kubebuilder:validation:Optional
 	InjectionLocation *InjectionLocationParameters `json:"injectionLocation,omitempty" tf:"injection_location,omitempty"`
 
-	// (Attributes) Outbound hosts the secret value is substituted on. (see below for nested schema)
+	// Outbound hosts the secret value is substituted on.
 	// +kubebuilder:validation:Optional
 	Networking *EnvironmentVariableNetworkingParameters `json:"networking,omitempty" tf:"networking,omitempty"`
 
-	// creates) the resource.
 	// Name of the environment variable. Immutable after create.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	SecretName *string `json:"secretName,omitempty" tf:"secret_name,omitempty"`
 
-	// only) The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
 	// The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
 	// +kubebuilder:validation:Optional
 	SecretValueWoSecretRef *v2.LocalSecretKeySelector `json:"secretValueWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever secret_value_wo changes: a change sends the configured secret_value_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `secret_value_wo` changes: a change sends the configured `secret_value_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of secretValueWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	// +kubebuilder:validation:Optional
 	SecretValueWoVersion *float64 `json:"secretValueWoVersion,omitempty" tf:"secret_value_wo_version,omitempty"`
 }
 
 type InjectionLocationInitParameters struct {
 
-	// (Boolean) Substitute when the placeholder appears in the request body. Defaults to false when header is true.
-	// Substitute when the placeholder appears in the request body. Defaults to `false` when `header` is `true`.
+	// Substitute when the placeholder appears in the request body. Defaults to false when header is true.
 	Body *bool `json:"body,omitempty" tf:"body,omitempty"`
 
-	// (Boolean) Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
-	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
+	// Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
 }
 
 type InjectionLocationObservation struct {
 
-	// (Boolean) Substitute when the placeholder appears in the request body. Defaults to false when header is true.
-	// Substitute when the placeholder appears in the request body. Defaults to `false` when `header` is `true`.
+	// Substitute when the placeholder appears in the request body. Defaults to false when header is true.
 	Body *bool `json:"body,omitempty" tf:"body,omitempty"`
 
-	// (Boolean) Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
-	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
+	// Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
 }
 
 type InjectionLocationParameters struct {
 
-	// (Boolean) Substitute when the placeholder appears in the request body. Defaults to false when header is true.
-	// Substitute when the placeholder appears in the request body. Defaults to `false` when `header` is `true`.
+	// Substitute when the placeholder appears in the request body. Defaults to false when header is true.
 	// +kubebuilder:validation:Optional
 	Body *bool `json:"body,omitempty" tf:"body,omitempty"`
 
-	// (Boolean) Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
-	// Substitute when the placeholder appears in a request header value. Defaults to `false` when `body` is `true`.
+	// Substitute when the placeholder appears in a request header value. Defaults to false when body is true.
 	// +kubebuilder:validation:Optional
 	Header *bool `json:"header,omitempty" tf:"header,omitempty"`
 }
 
 type McpOauthInitParameters struct {
 
-	// only) The OAuth access token to send to the MCP server.
 	// The OAuth access token to send to the MCP server.
 	AccessTokenWoSecretRef *v2.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever access_token_wo changes: a change sends the configured access_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `access_token_wo` changes: a change sends the configured `access_token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of accessTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
 
-	// (String) When access_token_wo expires, in RFC 3339.
-	// When `access_token_wo` expires, in RFC 3339.
-	//
-	// Must be in the future.
+	// When access_token_wo expires, in RFC 3339.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
-	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// Refresh token configuration, if the credential supports token refresh.
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	Refresh *RefreshInitParameters `json:"refresh,omitempty" tf:"refresh,omitempty"`
 }
 
 type McpOauthObservation struct {
 
-	// Set this to any number and change it whenever access_token_wo changes: a change sends the configured access_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `access_token_wo` changes: a change sends the configured `access_token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of accessTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
 
-	// (String) When access_token_wo expires, in RFC 3339.
-	// When `access_token_wo` expires, in RFC 3339.
-	//
-	// Must be in the future.
+	// When access_token_wo expires, in RFC 3339.
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
-	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// Refresh token configuration, if the credential supports token refresh.
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	Refresh *RefreshObservation `json:"refresh,omitempty" tf:"refresh,omitempty"`
 }
 
 type McpOauthParameters struct {
 
-	// only) The OAuth access token to send to the MCP server.
 	// The OAuth access token to send to the MCP server.
 	// +kubebuilder:validation:Optional
 	AccessTokenWoSecretRef *v2.LocalSecretKeySelector `json:"accessTokenWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever access_token_wo changes: a change sends the configured access_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `access_token_wo` changes: a change sends the configured `access_token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of accessTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	// +kubebuilder:validation:Optional
 	AccessTokenWoVersion *float64 `json:"accessTokenWoVersion,omitempty" tf:"access_token_wo_version,omitempty"`
 
-	// (String) When access_token_wo expires, in RFC 3339.
-	// When `access_token_wo` expires, in RFC 3339.
-	//
-	// Must be in the future.
+	// When access_token_wo expires, in RFC 3339.
 	// +kubebuilder:validation:Optional
 	ExpiresAt *string `json:"expiresAt,omitempty" tf:"expires_at,omitempty"`
 
-	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// Refresh token configuration, if the credential supports token refresh.
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	Refresh *RefreshParameters `json:"refresh,omitempty" tf:"refresh,omitempty"`
 }
 
 type NetworkingLimitedInitParameters struct {
 
-	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
 	// The destination hosts of the outbound requests that the credential's secret is substituted into.
-	//
-	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type NetworkingLimitedObservation struct {
 
-	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
 	// The destination hosts of the outbound requests that the credential's secret is substituted into.
-	//
-	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
 
 type NetworkingLimitedParameters struct {
 
-	// (List of String) The destination hosts of the outbound requests that the credential's secret is substituted into.
 	// The destination hosts of the outbound requests that the credential's secret is substituted into.
-	//
-	// Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
 	// +kubebuilder:validation:Optional
 	AllowedHosts []*string `json:"allowedHosts,omitempty" tf:"allowed_hosts,omitempty"`
 }
@@ -348,156 +297,137 @@ type NetworkingUnrestrictedParameters struct {
 
 type RefreshInitParameters struct {
 
-	// creates) the resource.
 	// The OAuth client ID to use when refreshing the access token. It can't be changed after the credential is created.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// only) The OAuth refresh token that the API uses to get a new access token when the current one expires.
 	// The OAuth refresh token that the API uses to get a new access token when the current one expires.
 	RefreshTokenWoSecretRef v2.LocalSecretKeySelector `json:"refreshTokenWoSecretRef" tf:"-"`
 
-	// Set this to any number and change it whenever refresh_token_wo changes: a change sends the configured refresh_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `refresh_token_wo` changes: a change sends the configured `refresh_token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of refreshTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	RefreshTokenWoVersion *float64 `json:"refreshTokenWoVersion,omitempty" tf:"refresh_token_wo_version,omitempty"`
 
-	// creates) the resource.
 	// OAuth resource indicator.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	Resource *string `json:"resource,omitempty" tf:"resource,omitempty"`
 
-	// (String) OAuth scope for the refresh request.
 	// OAuth scope for the refresh request.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// creates) the resource.
 	// Token endpoint URL used to refresh the access token.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" tf:"token_endpoint,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// Authentication configuration for the credential.
 	TokenEndpointAuth *TokenEndpointAuthInitParameters `json:"tokenEndpointAuth,omitempty" tf:"token_endpoint_auth,omitempty"`
 }
 
 type RefreshObservation struct {
 
-	// creates) the resource.
 	// The OAuth client ID to use when refreshing the access token. It can't be changed after the credential is created.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
-	// Set this to any number and change it whenever refresh_token_wo changes: a change sends the configured refresh_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `refresh_token_wo` changes: a change sends the configured `refresh_token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of refreshTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	RefreshTokenWoVersion *float64 `json:"refreshTokenWoVersion,omitempty" tf:"refresh_token_wo_version,omitempty"`
 
-	// creates) the resource.
 	// OAuth resource indicator.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	Resource *string `json:"resource,omitempty" tf:"resource,omitempty"`
 
-	// (String) OAuth scope for the refresh request.
 	// OAuth scope for the refresh request.
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// creates) the resource.
 	// Token endpoint URL used to refresh the access token.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" tf:"token_endpoint,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// Authentication configuration for the credential.
 	TokenEndpointAuth *TokenEndpointAuthObservation `json:"tokenEndpointAuth,omitempty" tf:"token_endpoint_auth,omitempty"`
 }
 
 type RefreshParameters struct {
 
-	// creates) the resource.
 	// The OAuth client ID to use when refreshing the access token. It can't be changed after the credential is created.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	ClientID *string `json:"clientId" tf:"client_id,omitempty"`
 
-	// only) The OAuth refresh token that the API uses to get a new access token when the current one expires.
 	// The OAuth refresh token that the API uses to get a new access token when the current one expires.
 	// +kubebuilder:validation:Optional
 	RefreshTokenWoSecretRef v2.LocalSecretKeySelector `json:"refreshTokenWoSecretRef" tf:"-"`
 
-	// Set this to any number and change it whenever refresh_token_wo changes: a change sends the configured refresh_token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `refresh_token_wo` changes: a change sends the configured `refresh_token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of refreshTokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	// +kubebuilder:validation:Optional
 	RefreshTokenWoVersion *float64 `json:"refreshTokenWoVersion,omitempty" tf:"refresh_token_wo_version,omitempty"`
 
-	// creates) the resource.
 	// OAuth resource indicator.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	Resource *string `json:"resource,omitempty" tf:"resource,omitempty"`
 
-	// (String) OAuth scope for the refresh request.
 	// OAuth scope for the refresh request.
 	// +kubebuilder:validation:Optional
 	Scope *string `json:"scope,omitempty" tf:"scope,omitempty"`
 
-	// creates) the resource.
 	// Token endpoint URL used to refresh the access token.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	TokenEndpoint *string `json:"tokenEndpoint" tf:"token_endpoint,omitempty"`
 
-	// (Attributes) (see below for nested schema)
+	// Authentication configuration for the credential.
 	// +kubebuilder:validation:Optional
 	TokenEndpointAuth *TokenEndpointAuthParameters `json:"tokenEndpointAuth" tf:"token_endpoint_auth,omitempty"`
 }
 
 type StaticBearerInitParameters struct {
 
-	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
-	// only) The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// The static bearer token to send to the MCP server, such as an API key or personal access token.
 	TokenWoSecretRef *v2.LocalSecretKeySelector `json:"tokenWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of tokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
 }
 
 type StaticBearerObservation struct {
 
-	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
-	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of tokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
 }
 
 type StaticBearerParameters struct {
 
-	// creates) the resource.
 	// URL of the MCP server this credential authenticates against.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	McpServerURL *string `json:"mcpServerUrl,omitempty" tf:"mcp_server_url,omitempty"`
 
-	// only) The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// The static bearer token to send to the MCP server, such as an API key or personal access token.
 	// +kubebuilder:validation:Optional
 	TokenWoSecretRef *v2.LocalSecretKeySelector `json:"tokenWoSecretRef,omitempty" tf:"-"`
 
-	// Set this to any number and change it whenever token_wo changes: a change sends the configured token_wo to the API in place. It is not sent to the API itself. Set this to any number and change it whenever `token_wo` changes: a change sends the configured `token_wo` to the API in place. It is not sent to the API itself.
+	// Change this number to send the current value of tokenWoSecretRef to the API. A change to the secret alone sends nothing. The number itself is not sent to the API.
 	// +kubebuilder:validation:Optional
 	TokenWoVersion *float64 `json:"tokenWoVersion,omitempty" tf:"token_wo_version,omitempty"`
 }
 
 type TokenEndpointAuthInitParameters struct {
 
-	// creates) the resource. (see below for nested schema)
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	ClientSecretBasic *ClientSecretBasicInitParameters `json:"clientSecretBasic,omitempty" tf:"client_secret_basic,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	ClientSecretPost *ClientSecretPostInitParameters `json:"clientSecretPost,omitempty" tf:"client_secret_post,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	None *TokenEndpointAuthNoneInitParameters `json:"none,omitempty" tf:"none,omitempty"`
 }
 
@@ -512,52 +442,48 @@ type TokenEndpointAuthNoneParameters struct {
 
 type TokenEndpointAuthObservation struct {
 
-	// creates) the resource. (see below for nested schema)
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	ClientSecretBasic *ClientSecretBasicObservation `json:"clientSecretBasic,omitempty" tf:"client_secret_basic,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	ClientSecretPost *ClientSecretPostObservation `json:"clientSecretPost,omitempty" tf:"client_secret_post,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	None *TokenEndpointAuthNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 }
 
 type TokenEndpointAuthParameters struct {
 
-	// creates) the resource. (see below for nested schema)
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	ClientSecretBasic *ClientSecretBasicParameters `json:"clientSecretBasic,omitempty" tf:"client_secret_basic,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// You cannot add or remove it after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	ClientSecretPost *ClientSecretPostParameters `json:"clientSecretPost,omitempty" tf:"client_secret_post,omitempty"`
 
-	// creates) the resource. (see below for nested schema)
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +kubebuilder:validation:Optional
 	None *TokenEndpointAuthNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 }
 
 type VaultCredentialInitParameters struct {
 
-	// (Attributes) Authentication configuration for the credential. (see below for nested schema)
+	// Authentication configuration for the credential.
 	Auth *AuthInitParameters `json:"auth,omitempty" tf:"auth,omitempty"`
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// readable name for the credential. Up to 255 characters.
 	// Human-readable name for the credential. Up to 255 characters.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// creates) the resource.
 	// Identifier of the vault to create the credential in.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +crossplane:generate:reference:type=github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/agents/v1alpha1.Vault
 	VaultID *string `json:"vaultId,omitempty" tf:"vault_id,omitempty"`
 
@@ -572,68 +498,57 @@ type VaultCredentialInitParameters struct {
 
 type VaultCredentialObservation struct {
 
-	// (String) When the credential was archived. Null if not archived.
 	// When the credential was archived. Null if not archived.
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
-	// (Attributes) Authentication configuration for the credential. (see below for nested schema)
+	// Authentication configuration for the credential.
 	Auth *AuthObservation `json:"auth,omitempty" tf:"auth,omitempty"`
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// (String) A timestamp in RFC 3339 format
 	// A timestamp in RFC 3339 format
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// readable name for the credential. Up to 255 characters.
 	// Human-readable name for the credential. Up to 255 characters.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// (String) The unique ID of the credential (vcrd_...).
+	// The unique ID of the credential (vcrd_...).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// (String) A timestamp in RFC 3339 format
 	// A timestamp in RFC 3339 format
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
-	// creates) the resource.
 	// Identifier of the vault to create the credential in.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	VaultID *string `json:"vaultId,omitempty" tf:"vault_id,omitempty"`
 }
 
 type VaultCredentialParameters struct {
 
-	// (Attributes) Authentication configuration for the credential. (see below for nested schema)
+	// Authentication configuration for the credential.
 	// +kubebuilder:validation:Optional
 	Auth *AuthParameters `json:"auth,omitempty" tf:"auth,omitempty"`
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// readable name for the credential. Up to 255 characters.
 	// Human-readable name for the credential. Up to 255 characters.
 	// +kubebuilder:validation:Optional
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// creates) the resource.
 	// Identifier of the vault to create the credential in.
-	// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
+	// Immutable after create. Crossplane refuses the change with "diff contains fields that require resource replacement". To change it, delete the resource and create a new one.
 	// +crossplane:generate:reference:type=github.com/mubarak-j/provider-upjet-anthropic/apis/namespaced/agents/v1alpha1.Vault
 	// +kubebuilder:validation:Optional
 	VaultID *string `json:"vaultId,omitempty" tf:"vault_id,omitempty"`

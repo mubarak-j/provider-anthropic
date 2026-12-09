@@ -60,29 +60,26 @@ spec:
               forProvider:
                 properties:
                   betas:
-                    description: |-
-                      beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                    description: Values to send in the anthropic-beta header, in addition
+                      to managed-agents-2026-04-01 (always sent) and the provider's
+                      betas. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
                   deletionProtection:
-                    description: Defaults to true. To destroy or replace it, set this
-                      to false and apply that change first. Defaults to `true`. To
-                      destroy or replace it, set this to `false` and apply that change
-                      first.
+                    description: If true, the provider refuses to delete the object.
+                      Defaults to false. Before you delete a protected resource, set
+                      this to false and wait for Synced to be true. To keep the object
+                      on delete, leave Delete out of managementPolicies.
                     type: boolean
                   displayName:
-                    description: |-
-                      readable name for the vault. 1-255 characters.
-                      Human-readable name for the vault. 1-255 characters.
+                    description: Human-readable name for the vault. 1-255 characters.
                     type: string
                   metadata:
                     additionalProperties:
                       type: string
-                    description: |-
-                      value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-                      Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+                    description: Arbitrary key-value metadata to attach to the vault.
+                      Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
                     type: object
                     x-kubernetes-map-type: granular
                 type: object
@@ -100,29 +97,26 @@ spec:
                   autoscaler.
                 properties:
                   betas:
-                    description: |-
-                      beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                    description: Values to send in the anthropic-beta header, in addition
+                      to managed-agents-2026-04-01 (always sent) and the provider's
+                      betas. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
                   deletionProtection:
-                    description: Defaults to true. To destroy or replace it, set this
-                      to false and apply that change first. Defaults to `true`. To
-                      destroy or replace it, set this to `false` and apply that change
-                      first.
+                    description: If true, the provider refuses to delete the object.
+                      Defaults to false. Before you delete a protected resource, set
+                      this to false and wait for Synced to be true. To keep the object
+                      on delete, leave Delete out of managementPolicies.
                     type: boolean
                   displayName:
-                    description: |-
-                      readable name for the vault. 1-255 characters.
-                      Human-readable name for the vault. 1-255 characters.
+                    description: Human-readable name for the vault. 1-255 characters.
                     type: string
                   metadata:
                     additionalProperties:
                       type: string
-                    description: |-
-                      value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-                      Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+                    description: Arbitrary key-value metadata to attach to the vault.
+                      Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
                     type: object
                     x-kubernetes-map-type: granular
                 type: object
@@ -195,48 +189,39 @@ spec:
               atProvider:
                 properties:
                   archivedAt:
-                    description: |-
-                      (String) When the vault was archived. Null if not archived.
-                      When the vault was archived. Null if not archived.
+                    description: When the vault was archived. Null if not archived.
                     type: string
                   betas:
-                    description: |-
-                      beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-                      Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+                    description: Values to send in the anthropic-beta header, in addition
+                      to managed-agents-2026-04-01 (always sent) and the provider's
+                      betas. Changing only this list updates the resource in place.
                     items:
                       type: string
                     type: array
                   createdAt:
-                    description: |-
-                      (String) A timestamp in RFC 3339 format
-                      A timestamp in RFC 3339 format
+                    description: A timestamp in RFC 3339 format
                     type: string
                   deletionProtection:
-                    description: Defaults to true. To destroy or replace it, set this
-                      to false and apply that change first. Defaults to `true`. To
-                      destroy or replace it, set this to `false` and apply that change
-                      first.
+                    description: If true, the provider refuses to delete the object.
+                      Defaults to false. Before you delete a protected resource, set
+                      this to false and wait for Synced to be true. To keep the object
+                      on delete, leave Delete out of managementPolicies.
                     type: boolean
                   displayName:
-                    description: |-
-                      readable name for the vault. 1-255 characters.
-                      Human-readable name for the vault. 1-255 characters.
+                    description: Human-readable name for the vault. 1-255 characters.
                     type: string
                   id:
-                    description: (String) The unique ID of the vault (vlt_...).
+                    description: The unique ID of the vault (vlt_...).
                     type: string
                   metadata:
                     additionalProperties:
                       type: string
-                    description: |-
-                      value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-                      Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+                    description: Arbitrary key-value metadata to attach to the vault.
+                      Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
                     type: object
                     x-kubernetes-map-type: granular
                   updatedAt:
-                    description: |-
-                      (String) A timestamp in RFC 3339 format
-                      A timestamp in RFC 3339 format
+                    description: A timestamp in RFC 3339 format
                     type: string
                 type: object
               conditions:

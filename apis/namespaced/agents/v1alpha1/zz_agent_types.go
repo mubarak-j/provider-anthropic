@@ -15,291 +15,252 @@ import (
 
 type AdvisorInitParameters struct {
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
-	// A Claude model id. The model must be permitted as an advisor for this agent's model.
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 }
 
 type AdvisorObservation struct {
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
-	// A Claude model id. The model must be permitted as an advisor for this agent's model.
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 }
 
 type AdvisorParameters struct {
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
-	// A Claude model id. The model must be permitted as an advisor for this agent's model.
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	// +kubebuilder:validation:Optional
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 }
 
 type AgentInitParameters struct {
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// (String) Description of what the agent does.
 	// Description of what the agent does.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Attributes) Execution principal for runs of this agent. Omitting it, sending null, or sending {"type": "service_account"} stores the default. (see below for nested schema)
+	// Execution principal for runs of this agent. Omitting it, sending null, or sending {"type": "service_account"} stores the default.
 	ExecutionIdentity *ExecutionIdentityInitParameters `json:"executionIdentity,omitempty" tf:"execution_identity,omitempty"`
 
-	// (Attributes List) MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an mcp_toolset in tools; unreferenced servers are rejected. See the MCP connector guide. (see below for nested schema)
+	// MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an mcp_toolset in tools; unreferenced servers are rejected. See the MCP connector guide.
 	McpServers []McpServersInitParameters `json:"mcpServers,omitempty" tf:"mcp_servers,omitempty"`
 
-	// value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	Model *ModelInitParameters `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (Attributes) Multiagent orchestration configuration. (see below for nested schema)
+	// Multiagent orchestration configuration.
 	Multiagent *MultiagentInitParameters `json:"multiagent,omitempty" tf:"multiagent,omitempty"`
 
-	// readable name for the agent.
 	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes List) Skills available to the agent. (see below for nested schema)
+	// Skills available to the agent.
 	Skills []SkillsInitParameters `json:"skills,omitempty" tf:"skills,omitempty"`
 
-	// (String) System prompt for the agent.
 	// System prompt for the agent.
 	System *string `json:"system,omitempty" tf:"system,omitempty"`
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ToolsInitParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type AgentObservation struct {
 
-	// (String) When the agent was archived. Null if not archived.
 	// When the agent was archived. Null if not archived.
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// (String) A timestamp in RFC 3339 format
 	// A timestamp in RFC 3339 format
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// (String) Description of what the agent does.
 	// Description of what the agent does.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Attributes) Execution principal for runs of this agent. Omitting it, sending null, or sending {"type": "service_account"} stores the default. (see below for nested schema)
+	// Execution principal for runs of this agent. Omitting it, sending null, or sending {"type": "service_account"} stores the default.
 	ExecutionIdentity *ExecutionIdentityObservation `json:"executionIdentity,omitempty" tf:"execution_identity,omitempty"`
 
-	// (String) The ID of this resource.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Attributes List) MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an mcp_toolset in tools; unreferenced servers are rejected. See the MCP connector guide. (see below for nested schema)
+	// MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an mcp_toolset in tools; unreferenced servers are rejected. See the MCP connector guide.
 	McpServers []McpServersObservation `json:"mcpServers,omitempty" tf:"mcp_servers,omitempty"`
 
-	// value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	Model *ModelObservation `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (Attributes) Multiagent orchestration configuration. (see below for nested schema)
+	// Multiagent orchestration configuration.
 	Multiagent *MultiagentObservation `json:"multiagent,omitempty" tf:"multiagent,omitempty"`
 
-	// readable name for the agent.
 	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes List) Skills available to the agent. (see below for nested schema)
+	// Skills available to the agent.
 	Skills []SkillsObservation `json:"skills,omitempty" tf:"skills,omitempty"`
 
-	// (String) System prompt for the agent.
 	// System prompt for the agent.
 	System *string `json:"system,omitempty" tf:"system,omitempty"`
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ToolsObservation `json:"tools,omitempty" tf:"tools,omitempty"`
 
-	// (String) A timestamp in RFC 3339 format
 	// A timestamp in RFC 3339 format
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
 	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AgentParameters struct {
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	// +kubebuilder:validation:Optional
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// (String) Description of what the agent does.
 	// Description of what the agent does.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Attributes) Execution principal for runs of this agent. Omitting it, sending null, or sending {"type": "service_account"} stores the default. (see below for nested schema)
+	// Execution principal for runs of this agent. Omitting it, sending null, or sending {"type": "service_account"} stores the default.
 	// +kubebuilder:validation:Optional
 	ExecutionIdentity *ExecutionIdentityParameters `json:"executionIdentity,omitempty" tf:"execution_identity,omitempty"`
 
-	// (Attributes List) MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an mcp_toolset in tools; unreferenced servers are rejected. See the MCP connector guide. (see below for nested schema)
+	// MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an mcp_toolset in tools; unreferenced servers are rejected. See the MCP connector guide.
 	// +kubebuilder:validation:Optional
 	McpServers []McpServersParameters `json:"mcpServers,omitempty" tf:"mcp_servers,omitempty"`
 
-	// value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	// +kubebuilder:validation:Optional
 	Model *ModelParameters `json:"model,omitempty" tf:"model,omitempty"`
 
-	// (Attributes) Multiagent orchestration configuration. (see below for nested schema)
+	// Multiagent orchestration configuration.
 	// +kubebuilder:validation:Optional
 	Multiagent *MultiagentParameters `json:"multiagent,omitempty" tf:"multiagent,omitempty"`
 
-	// readable name for the agent.
 	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes List) Skills available to the agent. (see below for nested schema)
+	// Skills available to the agent.
 	// +kubebuilder:validation:Optional
 	Skills []SkillsParameters `json:"skills,omitempty" tf:"skills,omitempty"`
 
-	// (String) System prompt for the agent.
 	// System prompt for the agent.
 	// +kubebuilder:validation:Optional
 	System *string `json:"system,omitempty" tf:"system,omitempty"`
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	// +kubebuilder:validation:Optional
 	Tools []ToolsParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type AgentToolset20260401InitParameters struct {
 
-	// tool configuration overrides. (see below for nested schema)
+	// Per-tool configuration overrides.
 	Configs []ConfigsInitParameters `json:"configs,omitempty" tf:"configs,omitempty"`
 
-	// (Attributes) Default configuration applied to all tools in this set. (see below for nested schema)
+	// Default configuration applied to all tools in this set.
 	DefaultConfig *DefaultConfigInitParameters `json:"defaultConfig,omitempty" tf:"default_config,omitempty"`
 }
 
 type AgentToolset20260401Observation struct {
 
-	// tool configuration overrides. (see below for nested schema)
+	// Per-tool configuration overrides.
 	Configs []ConfigsObservation `json:"configs,omitempty" tf:"configs,omitempty"`
 
-	// (Attributes) Default configuration applied to all tools in this set. (see below for nested schema)
+	// Default configuration applied to all tools in this set.
 	DefaultConfig *DefaultConfigObservation `json:"defaultConfig,omitempty" tf:"default_config,omitempty"`
 }
 
 type AgentToolset20260401Parameters struct {
 
-	// tool configuration overrides. (see below for nested schema)
+	// Per-tool configuration overrides.
 	// +kubebuilder:validation:Optional
 	Configs []ConfigsParameters `json:"configs,omitempty" tf:"configs,omitempty"`
 
-	// (Attributes) Default configuration applied to all tools in this set. (see below for nested schema)
+	// Default configuration applied to all tools in this set.
 	// +kubebuilder:validation:Optional
 	DefaultConfig *DefaultConfigParameters `json:"defaultConfig,omitempty" tf:"default_config,omitempty"`
 }
 
 type AgentsAgentInitParameters struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AgentsAgentObservation struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AgentsAgentParameters struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	// +kubebuilder:validation:Optional
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AgentsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Advisor *AdvisorInitParameters `json:"advisor,omitempty" tf:"advisor,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Agent *AgentsAgentInitParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	Self *SelfInitParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
 
 type AgentsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Advisor *AdvisorObservation `json:"advisor,omitempty" tf:"advisor,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Agent *AgentsAgentObservation `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	Self *SelfParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
 
 type AgentsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Advisor *AdvisorParameters `json:"advisor,omitempty" tf:"advisor,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Agent *AgentsAgentParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Self *SelfParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
@@ -315,56 +276,47 @@ type AllParameters struct {
 
 type AnthropicInitParameters struct {
 
-	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
 	// Identifier of the Anthropic skill (e.g., "xlsx").
 	SkillID *string `json:"skillId,omitempty" tf:"skill_id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// Version to pin. Defaults to latest if omitted.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AnthropicObservation struct {
 
-	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
 	// Identifier of the Anthropic skill (e.g., "xlsx").
 	SkillID *string `json:"skillId,omitempty" tf:"skill_id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// Version to pin. Defaults to latest if omitted.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AnthropicParameters struct {
 
-	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
 	// Identifier of the Anthropic skill (e.g., "xlsx").
 	// +kubebuilder:validation:Optional
 	SkillID *string `json:"skillId,omitempty" tf:"skill_id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// Version to pin. Defaults to latest if omitted.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	// +kubebuilder:validation:Optional
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type AwsRoleInitParameters struct {
 
-	// agent-runner". Maximum 2048 characters.
 	// The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maximum 2048 characters.
 	RoleArn *string `json:"roleArn,omitempty" tf:"role_arn,omitempty"`
 }
 
 type AwsRoleObservation struct {
 
-	// agent-runner". Maximum 2048 characters.
 	// The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maximum 2048 characters.
 	RoleArn *string `json:"roleArn,omitempty" tf:"role_arn,omitempty"`
 }
 
 type AwsRoleParameters struct {
 
-	// agent-runner". Maximum 2048 characters.
 	// The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maximum 2048 characters.
 	// +kubebuilder:validation:Optional
 	RoleArn *string `json:"roleArn,omitempty" tf:"role_arn,omitempty"`
@@ -372,12 +324,9 @@ type AwsRoleParameters struct {
 
 type BashInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -385,12 +334,9 @@ type BashInitParameters struct {
 
 type BashObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -398,13 +344,10 @@ type BashObservation struct {
 
 type BashParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
@@ -412,233 +355,178 @@ type BashParameters struct {
 }
 
 type ClientToolResultsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	All *AllInitParameters `json:"all,omitempty" tf:"all,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Except *ExceptInitParameters `json:"except,omitempty" tf:"except,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	None *NoneInitParameters `json:"none,omitempty" tf:"none,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Only *OnlyInitParameters `json:"only,omitempty" tf:"only,omitempty"`
 }
 
 type ClientToolResultsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	All *AllParameters `json:"all,omitempty" tf:"all,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Except *ExceptObservation `json:"except,omitempty" tf:"except,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	None *NoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Only *OnlyObservation `json:"only,omitempty" tf:"only,omitempty"`
 }
 
 type ClientToolResultsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	All *AllParameters `json:"all,omitempty" tf:"all,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Except *ExceptParameters `json:"except,omitempty" tf:"except,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	None *NoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Only *OnlyParameters `json:"only,omitempty" tf:"only,omitempty"`
 }
 
 type ConfigsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Bash *BashInitParameters `json:"bash,omitempty" tf:"bash,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Edit *EditInitParameters `json:"edit,omitempty" tf:"edit,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Glob *GlobInitParameters `json:"glob,omitempty" tf:"glob,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Grep *GrepInitParameters `json:"grep,omitempty" tf:"grep,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Read *ReadInitParameters `json:"read,omitempty" tf:"read,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	WebFetch *WebFetchInitParameters `json:"webFetch,omitempty" tf:"web_fetch,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	WebSearch *WebSearchInitParameters `json:"webSearch,omitempty" tf:"web_search,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Write *WriteInitParameters `json:"write,omitempty" tf:"write,omitempty"`
 }
 
 type ConfigsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Bash *BashObservation `json:"bash,omitempty" tf:"bash,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Edit *EditObservation `json:"edit,omitempty" tf:"edit,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Glob *GlobObservation `json:"glob,omitempty" tf:"glob,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Grep *GrepObservation `json:"grep,omitempty" tf:"grep,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Read *ReadObservation `json:"read,omitempty" tf:"read,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	WebFetch *WebFetchObservation `json:"webFetch,omitempty" tf:"web_fetch,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	WebSearch *WebSearchObservation `json:"webSearch,omitempty" tf:"web_search,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Write *WriteObservation `json:"write,omitempty" tf:"write,omitempty"`
 }
 
 type ConfigsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Bash *BashParameters `json:"bash,omitempty" tf:"bash,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Edit *EditParameters `json:"edit,omitempty" tf:"edit,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Glob *GlobParameters `json:"glob,omitempty" tf:"glob,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Grep *GrepParameters `json:"grep,omitempty" tf:"grep,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Read *ReadParameters `json:"read,omitempty" tf:"read,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	WebFetch *WebFetchParameters `json:"webFetch,omitempty" tf:"web_fetch,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	WebSearch *WebSearchParameters `json:"webSearch,omitempty" tf:"web_search,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Write *WriteParameters `json:"write,omitempty" tf:"write,omitempty"`
 }
 
 type CoordinatorInitParameters struct {
 
-	// invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1). (see below for nested schema)
+	// Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent ID string, a versioned {"type":"agent","id","version"} reference, or {"type":"self"} to allow recursive self-invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1).
 	Agents []AgentsInitParameters `json:"agents,omitempty" tf:"agents,omitempty"`
 }
 
 type CoordinatorObservation struct {
 
-	// invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1). (see below for nested schema)
+	// Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent ID string, a versioned {"type":"agent","id","version"} reference, or {"type":"self"} to allow recursive self-invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1).
 	Agents []AgentsObservation `json:"agents,omitempty" tf:"agents,omitempty"`
 }
 
 type CoordinatorParameters struct {
 
-	// invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1). (see below for nested schema)
+	// Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent ID string, a versioned {"type":"agent","id","version"} reference, or {"type":"self"} to allow recursive self-invocation. Entries must reference distinct agents (after resolving self and string forms); at most one self. Referenced agents must exist, must not be archived, and must not themselves have multiagent set (depth limit 1).
 	// +kubebuilder:validation:Optional
 	Agents []AgentsParameters `json:"agents,omitempty" tf:"agents,omitempty"`
 }
 
 type CustomInitParameters struct {
 
-	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
-	// Tagged ID of the custom skill (e.g., "skill_01XJ5...").
+	// Identifier of the Anthropic skill (e.g., "xlsx").
 	SkillID *string `json:"skillId,omitempty" tf:"skill_id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// Version to pin. Defaults to latest if omitted.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type CustomObservation struct {
 
-	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
-	// Tagged ID of the custom skill (e.g., "skill_01XJ5...").
+	// Identifier of the Anthropic skill (e.g., "xlsx").
 	SkillID *string `json:"skillId,omitempty" tf:"skill_id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// Version to pin. Defaults to latest if omitted.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type CustomParameters struct {
 
-	// (String) Identifier of the Anthropic skill (e.g., "xlsx").
-	// Tagged ID of the custom skill (e.g., "skill_01XJ5...").
+	// Identifier of the Anthropic skill (e.g., "xlsx").
 	// +kubebuilder:validation:Optional
 	SkillID *string `json:"skillId,omitempty" tf:"skill_id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// Version to pin. Defaults to latest if omitted.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	// +kubebuilder:validation:Optional
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type DefaultConfigInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type DefaultConfigObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type DefaultConfigParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -655,12 +543,9 @@ type DisabledParameters struct {
 
 type EditInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -668,12 +553,9 @@ type EditInitParameters struct {
 
 type EditObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -681,13 +563,10 @@ type EditObservation struct {
 
 type EditParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
@@ -696,86 +575,69 @@ type EditParameters struct {
 
 type EnabledInitParameters struct {
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
-	// A Claude model id. The model must be permitted as an advisor for this agent's model.
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 }
 
 type EnabledObservation struct {
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
-	// A Claude model id. The model must be permitted as an advisor for this agent's model.
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 }
 
 type EnabledParameters struct {
 
-	// opus-5-5, or a model_config object for additional configuration control (see below for nested schema)
-	// A Claude model id. The model must be permitted as an advisor for this agent's model.
+	// Model identifier. Accepts the model string, e.g. claude-opus-5-5, or a model_config object for additional configuration control
 	// +kubebuilder:validation:Optional
 	Model *string `json:"model,omitempty" tf:"model,omitempty"`
 }
 
 type EnabledPredefinedAgentsAgentInitParameters struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type EnabledPredefinedAgentsAgentObservation struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type EnabledPredefinedAgentsAgentParameters struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	// +kubebuilder:validation:Optional
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type EnabledPredefinedAgentsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Agent *EnabledPredefinedAgentsAgentInitParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	Self *EnabledPredefinedAgentsSelfInitParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
 
 type EnabledPredefinedAgentsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Agent *EnabledPredefinedAgentsAgentObservation `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	Self *EnabledPredefinedAgentsSelfParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
 
 type EnabledPredefinedAgentsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Agent *EnabledPredefinedAgentsAgentParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Self *EnabledPredefinedAgentsSelfParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
@@ -791,82 +653,68 @@ type EnabledPredefinedAgentsSelfParameters struct {
 
 type ExceptInitParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ExceptToolsInitParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ExceptObservation struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ExceptToolsObservation `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ExceptParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	// +kubebuilder:validation:Optional
 	Tools []ExceptToolsParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ExceptToolsInitParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ExceptToolsObservation struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ExceptToolsParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 }
 
 type ExecutionIdentityInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	AwsRole *AwsRoleInitParameters `json:"awsRole,omitempty" tf:"aws_role,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	ServiceAccount *ServiceAccountInitParameters `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
 }
 
 type ExecutionIdentityObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	AwsRole *AwsRoleObservation `json:"awsRole,omitempty" tf:"aws_role,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	ServiceAccount *ServiceAccountParameters `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
 }
 
 type ExecutionIdentityParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	AwsRole *AwsRoleParameters `json:"awsRole,omitempty" tf:"aws_role,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	ServiceAccount *ServiceAccountParameters `json:"serviceAccount,omitempty" tf:"service_account,omitempty"`
 }
 
 type GlobInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -874,12 +722,9 @@ type GlobInitParameters struct {
 
 type GlobObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -887,13 +732,10 @@ type GlobObservation struct {
 
 type GlobParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
@@ -902,12 +744,9 @@ type GlobParameters struct {
 
 type GrepInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -915,12 +754,9 @@ type GrepInitParameters struct {
 
 type GrepObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -928,13 +764,10 @@ type GrepObservation struct {
 
 type GrepParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
@@ -942,73 +775,56 @@ type GrepParameters struct {
 }
 
 type McpServersInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	URL *URLInitParameters `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type McpServersObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	URL *URLObservation `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type McpServersParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	URL *URLParameters `json:"url" tf:"url,omitempty"`
 }
 
 type McpToolsetConfigsInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled. Overrides the `default_config` setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// readable name for the agent.
-	// Name of the MCP tool to configure. 1-128 characters.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Overrides the `default_config` setting.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetConfigsObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled. Overrides the `default_config` setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// readable name for the agent.
-	// Name of the MCP tool to configure. 1-128 characters.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Overrides the `default_config` setting.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetConfigsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled. Overrides the `default_config` setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// readable name for the agent.
-	// Name of the MCP tool to configure. 1-128 characters.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Permission policy for this tool. Overrides the `default_config` setting.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -1016,40 +832,31 @@ type McpToolsetConfigsParameters struct {
 
 type McpToolsetDefaultConfigInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools from this server.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetDefaultConfigObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled by default. Defaults to true if not specified.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools from this server.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 }
 
 type McpToolsetDefaultConfigParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether tools are enabled by default. Defaults to true if not specified.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
-	// Default permission policy for tools from this server.
+	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -1057,41 +864,38 @@ type McpToolsetDefaultConfigParameters struct {
 
 type McpToolsetInitParameters struct {
 
-	// tool configuration overrides. (see below for nested schema)
+	// Per-tool configuration overrides.
 	Configs []McpToolsetConfigsInitParameters `json:"configs,omitempty" tf:"configs,omitempty"`
 
-	// (Attributes) Default configuration applied to all tools in this set. (see below for nested schema)
+	// Default configuration applied to all tools in this set.
 	DefaultConfig *McpToolsetDefaultConfigInitParameters `json:"defaultConfig,omitempty" tf:"default_config,omitempty"`
 
-	// 255 characters.
 	// Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.
 	McpServerName *string `json:"mcpServerName,omitempty" tf:"mcp_server_name,omitempty"`
 }
 
 type McpToolsetObservation struct {
 
-	// tool configuration overrides. (see below for nested schema)
+	// Per-tool configuration overrides.
 	Configs []McpToolsetConfigsObservation `json:"configs,omitempty" tf:"configs,omitempty"`
 
-	// (Attributes) Default configuration applied to all tools in this set. (see below for nested schema)
+	// Default configuration applied to all tools in this set.
 	DefaultConfig *McpToolsetDefaultConfigObservation `json:"defaultConfig,omitempty" tf:"default_config,omitempty"`
 
-	// 255 characters.
 	// Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.
 	McpServerName *string `json:"mcpServerName,omitempty" tf:"mcp_server_name,omitempty"`
 }
 
 type McpToolsetParameters struct {
 
-	// tool configuration overrides. (see below for nested schema)
+	// Per-tool configuration overrides.
 	// +kubebuilder:validation:Optional
 	Configs []McpToolsetConfigsParameters `json:"configs,omitempty" tf:"configs,omitempty"`
 
-	// (Attributes) Default configuration applied to all tools in this set. (see below for nested schema)
+	// Default configuration applied to all tools in this set.
 	// +kubebuilder:validation:Optional
 	DefaultConfig *McpToolsetDefaultConfigParameters `json:"defaultConfig,omitempty" tf:"default_config,omitempty"`
 
-	// 255 characters.
 	// Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters.
 	// +kubebuilder:validation:Optional
 	McpServerName *string `json:"mcpServerName,omitempty" tf:"mcp_server_name,omitempty"`
@@ -1099,176 +903,131 @@ type McpToolsetParameters struct {
 
 type ModelInitParameters struct {
 
-	// model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
+	// How hard Claude works on each inference call. Accepts a bare level string ("high") or {"type": "high"}. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
 	// Available values: "low", "medium", "high", "xhigh", "max".
 	Effort *string `json:"effort,omitempty" tf:"effort,omitempty"`
 
-	// (String) The ID of this resource.
-	// The model that will power your agent.
-	//
-	// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// object replacement — omitting inference_geo clears it.
-	// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, `model` is whole-object replacement — omitting inference_geo clears it.
+	// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, model is whole-object replacement — omitting inference_geo clears it.
 	InferenceGeo *string `json:"inferenceGeo,omitempty" tf:"inference_geo,omitempty"`
 
-	// (String) Inference speed mode. fast provides significantly faster output token generation at premium pricing. Defaults to standard. Not all models support fast; invalid combinations are rejected at create time.
-	// Available values: "standard", "fast".
-	// Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+	// Inference speed mode. fast provides significantly faster output token generation at premium pricing. Defaults to standard. Not all models support fast; invalid combinations are rejected at create time.
 	// Available values: "standard", "fast".
 	Speed *string `json:"speed,omitempty" tf:"speed,omitempty"`
 }
 
 type ModelObservation struct {
 
-	// model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
+	// How hard Claude works on each inference call. Accepts a bare level string ("high") or {"type": "high"}. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
 	// Available values: "low", "medium", "high", "xhigh", "max".
 	Effort *string `json:"effort,omitempty" tf:"effort,omitempty"`
 
-	// (String) The ID of this resource.
-	// The model that will power your agent.
-	//
-	// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// object replacement — omitting inference_geo clears it.
-	// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, `model` is whole-object replacement — omitting inference_geo clears it.
+	// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, model is whole-object replacement — omitting inference_geo clears it.
 	InferenceGeo *string `json:"inferenceGeo,omitempty" tf:"inference_geo,omitempty"`
 
-	// (String) Inference speed mode. fast provides significantly faster output token generation at premium pricing. Defaults to standard. Not all models support fast; invalid combinations are rejected at create time.
-	// Available values: "standard", "fast".
-	// Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+	// Inference speed mode. fast provides significantly faster output token generation at premium pricing. Defaults to standard. Not all models support fast; invalid combinations are rejected at create time.
 	// Available values: "standard", "fast".
 	Speed *string `json:"speed,omitempty" tf:"speed,omitempty"`
 }
 
 type ModelParameters struct {
 
-	// model default; on update, omitting it leaves the stored value unchanged.
-	// Available values: "low", "medium", "high", "xhigh", "max".
-	// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
+	// How hard Claude works on each inference call. Accepts a bare level string ("high") or {"type": "high"}. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
 	// Available values: "low", "medium", "high", "xhigh", "max".
 	// +kubebuilder:validation:Optional
 	Effort *string `json:"effort,omitempty" tf:"effort,omitempty"`
 
-	// (String) The ID of this resource.
-	// The model that will power your agent.
-	//
-	// See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+	// The ID of this resource.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id" tf:"id,omitempty"`
 
-	// object replacement — omitting inference_geo clears it.
-	// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, `model` is whole-object replacement — omitting inference_geo clears it.
+	// Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, model is whole-object replacement — omitting inference_geo clears it.
 	// +kubebuilder:validation:Optional
 	InferenceGeo *string `json:"inferenceGeo,omitempty" tf:"inference_geo,omitempty"`
 
-	// (String) Inference speed mode. fast provides significantly faster output token generation at premium pricing. Defaults to standard. Not all models support fast; invalid combinations are rejected at create time.
-	// Available values: "standard", "fast".
-	// Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+	// Inference speed mode. fast provides significantly faster output token generation at premium pricing. Defaults to standard. Not all models support fast; invalid combinations are rejected at create time.
 	// Available values: "standard", "fast".
 	// +kubebuilder:validation:Optional
 	Speed *string `json:"speed,omitempty" tf:"speed,omitempty"`
 }
 
 type Multiagent20261001AdvisorInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Disabled *DisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Enabled *EnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type Multiagent20261001AdvisorObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Disabled *DisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Enabled *EnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type Multiagent20261001AdvisorParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Disabled *DisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Enabled *EnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type Multiagent20261001InitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Advisor *Multiagent20261001AdvisorInitParameters `json:"advisor,omitempty" tf:"advisor,omitempty"`
 
-	// (Attributes) Whether the agent can spawn session threads. Defaults to enabled. (see below for nested schema)
+	// Whether the agent can spawn session threads. Defaults to enabled.
 	Subagents *SubagentsInitParameters `json:"subagents,omitempty" tf:"subagents,omitempty"`
 
-	// (Attributes) Whether the agent can start workflow runs. Defaults to enabled. (see below for nested schema)
+	// Whether the agent can start workflow runs. Defaults to enabled.
 	Workflows *WorkflowsInitParameters `json:"workflows,omitempty" tf:"workflows,omitempty"`
 }
 
 type Multiagent20261001Observation struct {
-
-	// (Attributes) (see below for nested schema)
 	Advisor *Multiagent20261001AdvisorObservation `json:"advisor,omitempty" tf:"advisor,omitempty"`
 
-	// (Attributes) Whether the agent can spawn session threads. Defaults to enabled. (see below for nested schema)
+	// Whether the agent can spawn session threads. Defaults to enabled.
 	Subagents *SubagentsObservation `json:"subagents,omitempty" tf:"subagents,omitempty"`
 
-	// (Attributes) Whether the agent can start workflow runs. Defaults to enabled. (see below for nested schema)
+	// Whether the agent can start workflow runs. Defaults to enabled.
 	Workflows *WorkflowsObservation `json:"workflows,omitempty" tf:"workflows,omitempty"`
 }
 
 type Multiagent20261001Parameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Advisor *Multiagent20261001AdvisorParameters `json:"advisor,omitempty" tf:"advisor,omitempty"`
 
-	// (Attributes) Whether the agent can spawn session threads. Defaults to enabled. (see below for nested schema)
+	// Whether the agent can spawn session threads. Defaults to enabled.
 	// +kubebuilder:validation:Optional
 	Subagents *SubagentsParameters `json:"subagents,omitempty" tf:"subagents,omitempty"`
 
-	// (Attributes) Whether the agent can start workflow runs. Defaults to enabled. (see below for nested schema)
+	// Whether the agent can start workflow runs. Defaults to enabled.
 	// +kubebuilder:validation:Optional
 	Workflows *WorkflowsParameters `json:"workflows,omitempty" tf:"workflows,omitempty"`
 }
 
 type MultiagentInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Coordinator *CoordinatorInitParameters `json:"coordinator,omitempty" tf:"coordinator,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Multiagent20261001 *Multiagent20261001InitParameters `json:"multiagent20261001,omitempty" tf:"multiagent_20261001,omitempty"`
 }
 
 type MultiagentObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Coordinator *CoordinatorObservation `json:"coordinator,omitempty" tf:"coordinator,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Multiagent20261001 *Multiagent20261001Observation `json:"multiagent20261001,omitempty" tf:"multiagent_20261001,omitempty"`
 }
 
 type MultiagentParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Coordinator *CoordinatorParameters `json:"coordinator,omitempty" tf:"coordinator,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Multiagent20261001 *Multiagent20261001Parameters `json:"multiagent20261001,omitempty" tf:"multiagent_20261001,omitempty"`
 }
@@ -1284,105 +1043,88 @@ type NoneParameters struct {
 
 type OnlyInitParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []OnlyToolsInitParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type OnlyObservation struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []OnlyToolsObservation `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type OnlyParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	// +kubebuilder:validation:Optional
 	Tools []OnlyToolsParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type OnlyToolsInitParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type OnlyToolsObservation struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type OnlyToolsParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 }
 
 type PredefinedAgentsAgentInitParameters struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type PredefinedAgentsAgentObservation struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type PredefinedAgentsAgentParameters struct {
 
-	// (String) The ID of this resource.
-	// The `agent` ID.
+	// The ID of this resource.
 	// +kubebuilder:validation:Optional
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) The agent's current version. Starts at 1 and increments when the agent is modified.
-	// The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+	// The agent's current version. Starts at 1 and increments when the agent is modified.
 	// +kubebuilder:validation:Optional
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type PredefinedAgentsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Agent *PredefinedAgentsAgentInitParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	Self *PredefinedAgentsSelfInitParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
 
 type PredefinedAgentsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Agent *PredefinedAgentsAgentObservation `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	Self *PredefinedAgentsSelfParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
 
 type PredefinedAgentsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Agent *PredefinedAgentsAgentParameters `json:"agent,omitempty" tf:"agent,omitempty"`
 
-	// (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Self *PredefinedAgentsSelfParameters `json:"self,omitempty" tf:"self,omitempty"`
 }
@@ -1398,12 +1140,9 @@ type PredefinedAgentsSelfParameters struct {
 
 type ReadInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -1411,12 +1150,9 @@ type ReadInitParameters struct {
 
 type ReadObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -1424,13 +1160,10 @@ type ReadObservation struct {
 
 type ReadParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
@@ -1457,57 +1190,49 @@ type ServerToolResultsAllParameters struct {
 
 type ServerToolResultsExceptInitParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ServerToolResultsExceptToolsInitParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ServerToolResultsExceptObservation struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ServerToolResultsExceptToolsObservation `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ServerToolResultsExceptParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	// +kubebuilder:validation:Optional
 	Tools []ServerToolResultsExceptToolsParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ServerToolResultsExceptToolsInitParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ServerToolResultsExceptToolsObservation struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ServerToolResultsExceptToolsParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 }
 
 type ServerToolResultsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	All *ServerToolResultsAllInitParameters `json:"all,omitempty" tf:"all,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Except *ServerToolResultsExceptInitParameters `json:"except,omitempty" tf:"except,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	None *ServerToolResultsNoneInitParameters `json:"none,omitempty" tf:"none,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Only *ServerToolResultsOnlyInitParameters `json:"only,omitempty" tf:"only,omitempty"`
 }
 
@@ -1521,76 +1246,64 @@ type ServerToolResultsNoneParameters struct {
 }
 
 type ServerToolResultsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	All *ServerToolResultsAllParameters `json:"all,omitempty" tf:"all,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Except *ServerToolResultsExceptObservation `json:"except,omitempty" tf:"except,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	None *ServerToolResultsNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Only *ServerToolResultsOnlyObservation `json:"only,omitempty" tf:"only,omitempty"`
 }
 
 type ServerToolResultsOnlyInitParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ServerToolResultsOnlyToolsInitParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ServerToolResultsOnlyObservation struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	Tools []ServerToolResultsOnlyToolsObservation `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ServerToolResultsOnlyParameters struct {
 
-	// (Attributes List) Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. (see below for nested schema)
+	// Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
 	// +kubebuilder:validation:Optional
 	Tools []ServerToolResultsOnlyToolsParameters `json:"tools,omitempty" tf:"tools,omitempty"`
 }
 
 type ServerToolResultsOnlyToolsInitParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ServerToolResultsOnlyToolsObservation struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ServerToolResultsOnlyToolsParameters struct {
 
-	// readable name for the agent.
-	// Name of the tool. Compared exactly, so upper and lower case letters are different.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 }
 
 type ServerToolResultsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	All *ServerToolResultsAllParameters `json:"all,omitempty" tf:"all,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Except *ServerToolResultsExceptParameters `json:"except,omitempty" tf:"except,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	None *ServerToolResultsNoneParameters `json:"none,omitempty" tf:"none,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Only *ServerToolResultsOnlyParameters `json:"only,omitempty" tf:"only,omitempty"`
 }
@@ -1605,30 +1318,22 @@ type ServiceAccountParameters struct {
 }
 
 type SkillsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Anthropic *AnthropicInitParameters `json:"anthropic,omitempty" tf:"anthropic,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Custom *CustomInitParameters `json:"custom,omitempty" tf:"custom,omitempty"`
 }
 
 type SkillsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Anthropic *AnthropicObservation `json:"anthropic,omitempty" tf:"anthropic,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Custom *CustomObservation `json:"custom,omitempty" tf:"custom,omitempty"`
 }
 
 type SkillsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Anthropic *AnthropicParameters `json:"anthropic,omitempty" tf:"anthropic,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Custom *CustomParameters `json:"custom,omitempty" tf:"custom,omitempty"`
 }
@@ -1644,188 +1349,148 @@ type SubagentsDisabledParameters struct {
 
 type SubagentsEnabledInitParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
 	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
 	// Available values: "enabled", "disabled".
 	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
-	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
+	// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other.
 	PredefinedAgents []PredefinedAgentsInitParameters `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
 }
 
 type SubagentsEnabledObservation struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
 	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
 	// Available values: "enabled", "disabled".
 	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
-	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
+	// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other.
 	PredefinedAgents []PredefinedAgentsObservation `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
 }
 
 type SubagentsEnabledParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
 	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
 	// Available values: "enabled", "disabled".
 	// +kubebuilder:validation:Optional
 	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
-	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
+	// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other.
 	// +kubebuilder:validation:Optional
 	PredefinedAgents []PredefinedAgentsParameters `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
 }
 
 type SubagentsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Disabled *SubagentsDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Enabled *SubagentsEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type SubagentsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Disabled *SubagentsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Enabled *SubagentsEnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type SubagentsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Disabled *SubagentsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Enabled *SubagentsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type ToolsCustomInitParameters struct {
 
-	// (String) Description of what the agent does.
-	// Description of what the tool does, shown to the agent to help it decide when to use the tool.
+	// Description of what the agent does.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) JSON Schema defining the expected input parameters for the tool.
 	// JSON Schema defining the expected input parameters for the tool.
 	InputSchema *string `json:"inputSchema,omitempty" tf:"input_schema,omitempty"`
 
-	// readable name for the agent.
-	// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ToolsCustomObservation struct {
 
-	// (String) Description of what the agent does.
-	// Description of what the tool does, shown to the agent to help it decide when to use the tool.
+	// Description of what the agent does.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) JSON Schema defining the expected input parameters for the tool.
 	// JSON Schema defining the expected input parameters for the tool.
 	InputSchema *string `json:"inputSchema,omitempty" tf:"input_schema,omitempty"`
 
-	// readable name for the agent.
-	// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ToolsCustomParameters struct {
 
-	// (String) Description of what the agent does.
-	// Description of what the tool does, shown to the agent to help it decide when to use the tool.
+	// Description of what the agent does.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) JSON Schema defining the expected input parameters for the tool.
 	// JSON Schema defining the expected input parameters for the tool.
 	// +kubebuilder:validation:Optional
 	InputSchema *string `json:"inputSchema,omitempty" tf:"input_schema,omitempty"`
 
-	// readable name for the agent.
-	// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 }
 
 type ToolsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	AgentToolset20260401 *AgentToolset20260401InitParameters `json:"agentToolset20260401,omitempty" tf:"agent_toolset_20260401,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Custom *ToolsCustomInitParameters `json:"custom,omitempty" tf:"custom,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	McpToolset *McpToolsetInitParameters `json:"mcpToolset,omitempty" tf:"mcp_toolset,omitempty"`
 }
 
 type ToolsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	AgentToolset20260401 *AgentToolset20260401Observation `json:"agentToolset20260401,omitempty" tf:"agent_toolset_20260401,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Custom *ToolsCustomObservation `json:"custom,omitempty" tf:"custom,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	McpToolset *McpToolsetObservation `json:"mcpToolset,omitempty" tf:"mcp_toolset,omitempty"`
 }
 
 type ToolsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	AgentToolset20260401 *AgentToolset20260401Parameters `json:"agentToolset20260401,omitempty" tf:"agent_toolset_20260401,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Custom *ToolsCustomParameters `json:"custom,omitempty" tf:"custom,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	McpToolset *McpToolsetParameters `json:"mcpToolset,omitempty" tf:"mcp_toolset,omitempty"`
 }
 
 type URLInitParameters struct {
 
-	// readable name for the agent.
-	// Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Endpoint URL for the MCP server.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type URLObservation struct {
 
-	// readable name for the agent.
-	// Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
+	// Human-readable name for the agent.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Endpoint URL for the MCP server.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type URLParameters struct {
 
-	// readable name for the agent.
-	// Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
+	// Human-readable name for the agent.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Endpoint URL for the MCP server.
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
@@ -1833,14 +1498,12 @@ type URLParameters struct {
 
 type URLSourcesInitParameters struct {
 
-	// (Attributes) Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array. (see below for nested schema)
+	// Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array.
 	ClientToolResults *ClientToolResultsInitParameters `json:"clientToolResults,omitempty" tf:"client_tool_results,omitempty"`
 
-	// (Attributes) Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch". (see below for nested schema)
+	// Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch".
 	ServerToolResults *ServerToolResultsInitParameters `json:"serverToolResults,omitempty" tf:"server_tool_results,omitempty"`
 
-	// (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
 	// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
 	// Available values: "all", "none".
 	UserInput *string `json:"userInput,omitempty" tf:"user_input,omitempty"`
@@ -1848,14 +1511,12 @@ type URLSourcesInitParameters struct {
 
 type URLSourcesObservation struct {
 
-	// (Attributes) Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array. (see below for nested schema)
+	// Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array.
 	ClientToolResults *ClientToolResultsObservation `json:"clientToolResults,omitempty" tf:"client_tool_results,omitempty"`
 
-	// (Attributes) Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch". (see below for nested schema)
+	// Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch".
 	ServerToolResults *ServerToolResultsObservation `json:"serverToolResults,omitempty" tf:"server_tool_results,omitempty"`
 
-	// (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
 	// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
 	// Available values: "all", "none".
 	UserInput *string `json:"userInput,omitempty" tf:"user_input,omitempty"`
@@ -1863,16 +1524,14 @@ type URLSourcesObservation struct {
 
 type URLSourcesParameters struct {
 
-	// (Attributes) Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array. (see below for nested schema)
+	// Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array.
 	// +kubebuilder:validation:Optional
 	ClientToolResults *ClientToolResultsParameters `json:"clientToolResults,omitempty" tf:"client_tool_results,omitempty"`
 
-	// (Attributes) Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch". (see below for nested schema)
+	// Which of the web_search and web_fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web_search" or "web_fetch".
 	// +kubebuilder:validation:Optional
 	ServerToolResults *ServerToolResultsParameters `json:"serverToolResults,omitempty" tf:"server_tool_results,omitempty"`
 
-	// (String) Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-	// Available values: "all", "none".
 	// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
 	// Available values: "all", "none".
 	// +kubebuilder:validation:Optional
@@ -1881,60 +1540,48 @@ type URLSourcesParameters struct {
 
 type UserLocationInitParameters struct {
 
-	// (String) City name.
 	// City name.
 	City *string `json:"city,omitempty" tf:"city,omitempty"`
 
-	// letter ISO 3166-1 country code, uppercase.
 	// Two-letter ISO 3166-1 country code, uppercase.
 	Country *string `json:"country,omitempty" tf:"country,omitempty"`
 
-	// (String) Region or state name.
 	// Region or state name.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) IANA timezone identifier, e.g. "America/Los_Angeles".
 	// IANA timezone identifier, e.g. "America/Los_Angeles".
 	Timezone *string `json:"timezone,omitempty" tf:"timezone,omitempty"`
 }
 
 type UserLocationObservation struct {
 
-	// (String) City name.
 	// City name.
 	City *string `json:"city,omitempty" tf:"city,omitempty"`
 
-	// letter ISO 3166-1 country code, uppercase.
 	// Two-letter ISO 3166-1 country code, uppercase.
 	Country *string `json:"country,omitempty" tf:"country,omitempty"`
 
-	// (String) Region or state name.
 	// Region or state name.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) IANA timezone identifier, e.g. "America/Los_Angeles".
 	// IANA timezone identifier, e.g. "America/Los_Angeles".
 	Timezone *string `json:"timezone,omitempty" tf:"timezone,omitempty"`
 }
 
 type UserLocationParameters struct {
 
-	// (String) City name.
 	// City name.
 	// +kubebuilder:validation:Optional
 	City *string `json:"city,omitempty" tf:"city,omitempty"`
 
-	// letter ISO 3166-1 country code, uppercase.
 	// Two-letter ISO 3166-1 country code, uppercase.
 	// +kubebuilder:validation:Optional
 	Country *string `json:"country,omitempty" tf:"country,omitempty"`
 
-	// (String) Region or state name.
 	// Region or state name.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) IANA timezone identifier, e.g. "America/Los_Angeles".
 	// IANA timezone identifier, e.g. "America/Los_Angeles".
 	// +kubebuilder:validation:Optional
 	Timezone *string `json:"timezone,omitempty" tf:"timezone,omitempty"`
@@ -1942,167 +1589,134 @@ type UserLocationParameters struct {
 
 type WebFetchInitParameters struct {
 
-	// (List of String) Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	// Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	AllowedDomains []*string `json:"allowedDomains,omitempty" tf:"allowed_domains,omitempty"`
 
-	// (List of String) Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	// Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	BlockedDomains []*string `json:"blockedDomains,omitempty" tf:"blocked_domains,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Number) Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	// Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	MaxContentTokens *float64 `json:"maxContentTokens,omitempty" tf:"max_content_tokens,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
-	// (Attributes) Which sources contribute URLs the tool may fetch. Omit to allow every source. (see below for nested schema)
+	// Which sources contribute URLs the tool may fetch. Omit to allow every source.
 	URLSources *URLSourcesInitParameters `json:"urlSources,omitempty" tf:"url_sources,omitempty"`
 }
 
 type WebFetchObservation struct {
 
-	// (List of String) Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	// Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	AllowedDomains []*string `json:"allowedDomains,omitempty" tf:"allowed_domains,omitempty"`
 
-	// (List of String) Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	// Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	BlockedDomains []*string `json:"blockedDomains,omitempty" tf:"blocked_domains,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Number) Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	// Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	MaxContentTokens *float64 `json:"maxContentTokens,omitempty" tf:"max_content_tokens,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
-	// (Attributes) Which sources contribute URLs the tool may fetch. Omit to allow every source. (see below for nested schema)
+	// Which sources contribute URLs the tool may fetch. Omit to allow every source.
 	URLSources *URLSourcesObservation `json:"urlSources,omitempty" tf:"url_sources,omitempty"`
 }
 
 type WebFetchParameters struct {
 
-	// (List of String) Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	// Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	// +kubebuilder:validation:Optional
 	AllowedDomains []*string `json:"allowedDomains,omitempty" tf:"allowed_domains,omitempty"`
 
-	// (List of String) Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	// Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	// +kubebuilder:validation:Optional
 	BlockedDomains []*string `json:"blockedDomains,omitempty" tf:"blocked_domains,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Number) Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	// Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
 	// +kubebuilder:validation:Optional
 	MaxContentTokens *float64 `json:"maxContentTokens,omitempty" tf:"max_content_tokens,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
-	// (Attributes) Which sources contribute URLs the tool may fetch. Omit to allow every source. (see below for nested schema)
+	// Which sources contribute URLs the tool may fetch. Omit to allow every source.
 	// +kubebuilder:validation:Optional
 	URLSources *URLSourcesParameters `json:"urlSources,omitempty" tf:"url_sources,omitempty"`
 }
 
 type WebSearchInitParameters struct {
 
-	// (List of String) Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
-	// Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
+	// Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	AllowedDomains []*string `json:"allowedDomains,omitempty" tf:"allowed_domains,omitempty"`
 
-	// (List of String) Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
-	// Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
+	// Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	BlockedDomains []*string `json:"blockedDomains,omitempty" tf:"blocked_domains,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
-	// (Attributes) Approximate user location for search result localization. (see below for nested schema)
+	// Approximate user location for search result localization.
 	UserLocation *UserLocationInitParameters `json:"userLocation,omitempty" tf:"user_location,omitempty"`
 }
 
 type WebSearchObservation struct {
 
-	// (List of String) Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
-	// Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
+	// Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	AllowedDomains []*string `json:"allowedDomains,omitempty" tf:"allowed_domains,omitempty"`
 
-	// (List of String) Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
-	// Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
+	// Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	BlockedDomains []*string `json:"blockedDomains,omitempty" tf:"blocked_domains,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
-	// (Attributes) Approximate user location for search result localization. (see below for nested schema)
+	// Approximate user location for search result localization.
 	UserLocation *UserLocationObservation `json:"userLocation,omitempty" tf:"user_location,omitempty"`
 }
 
 type WebSearchParameters struct {
 
-	// (List of String) Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
-	// Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
+	// Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
 	// +kubebuilder:validation:Optional
 	AllowedDomains []*string `json:"allowedDomains,omitempty" tf:"allowed_domains,omitempty"`
 
-	// (List of String) Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
-	// Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
+	// Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
 	// +kubebuilder:validation:Optional
 	BlockedDomains []*string `json:"blockedDomains,omitempty" tf:"blocked_domains,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
 
-	// (Attributes) Approximate user location for search result localization. (see below for nested schema)
+	// Approximate user location for search result localization.
 	// +kubebuilder:validation:Optional
 	UserLocation *UserLocationParameters `json:"userLocation,omitempty" tf:"user_location,omitempty"`
 }
@@ -2118,79 +1732,62 @@ type WorkflowsDisabledParameters struct {
 
 type WorkflowsEnabledInitParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether a run's plan can define inline agents. Defaults to enabled.
+	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
 	// Available values: "enabled", "disabled".
 	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
-	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
+	// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other.
 	PredefinedAgents []EnabledPredefinedAgentsInitParameters `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
 }
 
 type WorkflowsEnabledObservation struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether a run's plan can define inline agents. Defaults to enabled.
+	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
 	// Available values: "enabled", "disabled".
 	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
-	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
+	// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other.
 	PredefinedAgents []EnabledPredefinedAgentsObservation `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
 }
 
 type WorkflowsEnabledParameters struct {
 
-	// (String) Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-	// Available values: "enabled", "disabled".
-	// Whether a run's plan can define inline agents. Defaults to enabled.
+	// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
 	// Available values: "enabled", "disabled".
 	// +kubebuilder:validation:Optional
 	InlineAgents *string `json:"inlineAgents,omitempty" tf:"inline_agents,omitempty"`
 
-	// (Attributes List) Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other. (see below for nested schema)
+	// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from workflows.predefined_agents, and an agent in one list is not added to the other.
 	// +kubebuilder:validation:Optional
 	PredefinedAgents []EnabledPredefinedAgentsParameters `json:"predefinedAgents,omitempty" tf:"predefined_agents,omitempty"`
 }
 
 type WorkflowsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	Disabled *WorkflowsDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Enabled *WorkflowsEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type WorkflowsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	Disabled *WorkflowsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Enabled *WorkflowsEnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type WorkflowsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Disabled *WorkflowsDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Enabled *WorkflowsEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type WriteInitParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -2198,12 +1795,9 @@ type WriteInitParameters struct {
 
 type WriteObservation struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	PermissionPolicy *string `json:"permissionPolicy,omitempty" tf:"permission_policy,omitempty"`
@@ -2211,13 +1805,10 @@ type WriteObservation struct {
 
 type WriteParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// Whether this tool is enabled and available to Claude. Overrides the default_config setting.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// approved or require confirmation.
-	// Available values: "always_allow", "always_ask", "auto".
 	// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
 	// Available values: "always_allow", "always_ask", "auto".
 	// +kubebuilder:validation:Optional

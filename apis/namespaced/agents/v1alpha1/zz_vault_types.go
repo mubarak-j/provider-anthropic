@@ -15,18 +15,15 @@ import (
 
 type VaultInitParameters struct {
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// readable name for the vault. 1-255 characters.
 	// Human-readable name for the vault. 1-255 characters.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
@@ -34,55 +31,46 @@ type VaultInitParameters struct {
 
 type VaultObservation struct {
 
-	// (String) When the vault was archived. Null if not archived.
 	// When the vault was archived. Null if not archived.
 	ArchivedAt *string `json:"archivedAt,omitempty" tf:"archived_at,omitempty"`
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// (String) A timestamp in RFC 3339 format
 	// A timestamp in RFC 3339 format
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// readable name for the vault. 1-255 characters.
 	// Human-readable name for the vault. 1-255 characters.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// (String) The unique ID of the vault (vlt_...).
+	// The unique ID of the vault (vlt_...).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +mapType=granular
 	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
-	// (String) A timestamp in RFC 3339 format
 	// A timestamp in RFC 3339 format
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 }
 
 type VaultParameters struct {
 
-	// beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// Values to send in the anthropic-beta header, in addition to managed-agents-2026-04-01 (always sent) and the provider's betas. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
-	// Defaults to true. To destroy or replace it, set this to false and apply that change first. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
+	// If true, the provider refuses to delete the object. Defaults to false. Before you delete a protected resource, set this to false and wait for Synced to be true. To keep the object on delete, leave Delete out of managementPolicies.
 	// +kubebuilder:validation:Optional
 	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
-	// readable name for the vault. 1-255 characters.
 	// Human-readable name for the vault. 1-255 characters.
 	// +kubebuilder:validation:Optional
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
