@@ -9,6 +9,9 @@ This provider is in early development. Every kind is `v1alpha1`, and the API can
 | Kind | API group | Terraform resource |
 | --- | --- | --- |
 | `Vault` | `agents.anthropic.m.crossplane.io` | `anthropic_beta_vault` |
+| `VaultCredential` | `agents.anthropic.m.crossplane.io` | `anthropic_beta_vault_credential` |
+| `Environment` | `agents.anthropic.m.crossplane.io` | `anthropic_beta_environment` |
+| `Agent` | `agents.anthropic.m.crossplane.io` | `anthropic_beta_agent` |
 
 Every managed resource is namespaced. The provider does not support legacy cluster-scoped managed resources.
 
@@ -36,7 +39,7 @@ The organization check costs one or two API requests on each reconcile. If these
 
 Each group of resources needs a different key:
 
-- Claude Managed Agents resources, such as `Vault`, need a key scoped to one workspace. An organization-level key fails with HTTP 400, and `workspace_id` does not fix it.
+- Claude Managed Agents resources, such as `Vault` and `Agent`, need a key scoped to one workspace. An organization-level key fails with HTTP 400, and `workspace_id` does not fix it.
 - Organization resources, such as workspaces and service accounts, need an organization-level key from an account with the Admin role.
 
 If you manage both groups, create two secrets and two ProviderConfigs. Then set `providerConfigRef` on each managed resource.
@@ -76,6 +79,37 @@ To protect an object, set `deletionProtection: true`. To delete a protected obje
 If you delete the managed resource while protection is on, the delete stops with an error. Crossplane does not apply updates during a delete, so turning protection off does not release it. To release it, remove `Delete` from `managementPolicies`. The managed resource goes away, and the Anthropic object stays.
 
 If you want to keep the Anthropic object after a delete of the managed resource, leave `Delete` out of `managementPolicies`. Namespaced managed resources do not have `deletionPolicy`.
+
+## Notes on each kind
+
+Examples for each kind are in `examples/namespaced/agents/v1alpha1`. Run `kubectl explain <kind>.agents.anthropic.m.crossplane.io.spec.forProvider` to read the field descriptions.
+
+### Choice fields
+
+Some objects hold a choice, for example `config.cloud.networking` with `limited` or `unrestricted`. Set only one field of a choice. If you set more than one, the managed resource shows an error such as `set only one of limited, unrestricted` in its `Synced` condition, and the provider sends nothing to the API. To choose an option without settings, give an empty object, for example `unrestricted: {}`.
+
+The provider does not copy choice objects from the API into the spec. If you leave such an object unset, `status.atProvider` shows the value that the API chose.
+
+### VaultCredential
+
+- The external name has the format `<vault_id>/<credential_id>`. To import a credential, set only this annotation. The provider reads the vault ID from it.
+- Give secret values through `*WoSecretRef` fields, for example `auth.staticBearer.tokenWoSecretRef`. The provider never writes them to the managed resource or its status.
+- The provider sends a secret value only on create, or when its `*WoVersion` field changes. After you change the Kubernetes secret, raise the number in `tokenWoVersion`, for example from 1 to 2.
+- These fields are immutable after create: `vaultId`, `mcpServerUrl`, `tokenEndpoint`, `clientId`, `resource`, `secretName`, and the `tokenEndpointAuth` type. If you change one, the managed resource shows `diff contains fields that require resource replacement`. To change one, delete the managed resource and create a new one.
+- Delete VaultCredentials before their Vault, or together with it. When the Vault is deleted, the API deletes its credentials. A VaultCredential that is left then tries to create the credential again and shows `Vault not found` until you delete it.
+
+### Environment
+
+- If you leave `config` unset, the API creates a cloud Environment with unrestricted networking.
+- A delete removes the Environment from the API.
+
+### Agent
+
+- The organization must have funds. Without funds, a create fails with HTTP 400 `Your credit balance is too low to access the Anthropic API`. Other Claude Managed Agents kinds work without funds.
+- `status.atProvider.version` goes up by one for each change that the provider sends.
+- A delete archives the Agent. The API keeps it with `archived_at` set.
+- If someone archives the Agent outside Crossplane, the provider creates a new Agent with a new ID.
+- Give `tools[].custom.inputSchema` as a JSON string.
 
 ## Developing
 

@@ -98,7 +98,7 @@ func checkOneOf(params map[string]any, groups []oneOf) error {
 func objectsAt(v any, path []string) []map[string]any {
 	switch t := v.(type) {
 	case []any:
-		var out []map[string]any
+		out := make([]map[string]any, 0, len(t))
 		for _, item := range t {
 			out = append(out, objectsAt(item, path)...)
 		}
