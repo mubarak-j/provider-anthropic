@@ -1,0 +1,32 @@
+apiVersion: agents.anthropic.m.crossplane.io/v1alpha1
+kind: Agent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: agents/v1alpha1/agent
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: crossplane-example
+    description: Agent managed by Crossplane.
+    model:
+      id: claude-haiku-5-5
+    system: You answer questions about the weather.
+    tools:
+      - agentToolset20260401:
+          defaultConfig:
+            enabled: false
+          configs:
+            - webSearch:
+                enabled: true
+      - custom:
+          name: get_weather
+          description: Get the current weather for a city.
+          inputSchema: '{"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}'
+    metadata:
+      managed-by: crossplane
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
